@@ -64,7 +64,7 @@ final result = await roxy.astrology.getMoonCalendar(year: 2026, month: 3);
 
 // Calculate synastry - Relationship compatibility analysis API
 final result = await roxy.astrology.calculateSynastry(person1: CalculateSynastryRequestPerson1(date: '1990-07-15', time: '14:30:00', latitude: 40.7128, longitude: -74.006, timezone: NumOrString.string('America/New_York'), nodeType: NodeType.true$, name: 'Alex'), person2: CalculateSynastryRequestPerson2(date: '1990-07-15', time: '14:30:00', latitude: 40.7128, longitude: -74.006, timezone: NumOrString.string('America/New_York'), nodeType: NodeType.true$, name: 'Alex'), houseSystem: HouseSystem.placidus);
-// Returns CalculateSynastryResponse: person1 CalculateSynastryResponsePerson1, person2 CalculateSynastryResponsePerson2, compatibilityScore num, interAspects List<CalculateSynastryResponseInterAspectsItem>, summary CalculateSynastryResponseSummary, analysis CalculateSynastryResponseAnalysis
+// Returns CalculateSynastryResponse: interpretation CalculateSynastryResponseInterpretation, person1 CalculateSynastryResponsePerson1, person2 CalculateSynastryResponsePerson2, compatibilityScore num, interAspects List<CalculateSynastryResponseInterAspectsItem>, summary CalculateSynastryResponseSummary, analysis CalculateSynastryResponseAnalysis
 
 // Calculate house cusps - House system calculator with comparison
 final result = await roxy.astrology.calculateHouses(date: '1990-07-15', time: '14:30:00', latitude: 40.7128, longitude: -74.006, timezone: NumOrString.string('America/New_York'), houseSystem: HouseSystem.placidus);

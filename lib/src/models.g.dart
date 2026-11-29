@@ -4776,10 +4776,10 @@ extension type CalculateCompatibilityResponse.fromJson(
     model(CalculateCompatibilityResponseArchetype.fromJson),
   );
 
-  /// Top relationship strengths based on harmonious inter-chart aspects. Each includes the planet pair, aspect type, and relationship-specific interpretation.
+  /// Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
   List<String> get strengths => read(json, 'strengths', listOf(asString));
 
-  /// Potential friction points based on challenging inter-chart aspects. Each includes specific guidance for navigating the tension.
+  /// Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair.
   List<String> get challenges => read(json, 'challenges', listOf(asString));
 
   /// Narrative overview of the relationship compatibility, highlighting the dominant themes.
@@ -4935,7 +4935,7 @@ extension type CalculateCompatibilityResponseKeyAspectsItem.fromJson(
   /// Aspect nature. Harmonious flows easily. Challenging creates growth-oriented tension.
   String get interpretation => read(json, 'interpretation', asString);
 
-  /// Relationship-specific interpretation of this aspect between the two charts.
+  /// The inter-chart contact and what it means for this planet pair, addressed to person 1 as you and person 2 as they. Matches meaning.description.short on synastry for the same ordered pair.
   String get description => read(json, 'description', asString);
 }
 
@@ -8628,6 +8628,13 @@ extension type CalculateSynastryRequestPerson2.fromJson(
 
 extension type CalculateSynastryResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
+  CalculateSynastryResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(CalculateSynastryResponseInterpretation.fromJson),
+  );
+
   /// Person 1 chart highlights: Ascendant, Sun sign, Moon sign, and plotting positions.
   CalculateSynastryResponsePerson1 get person1 =>
       read(json, 'person1', model(CalculateSynastryResponsePerson1.fromJson));
@@ -8650,23 +8657,23 @@ extension type CalculateSynastryResponse.fromJson(Map<String, Object?> json)
   CalculateSynastryResponseSummary get summary =>
       read(json, 'summary', model(CalculateSynastryResponseSummary.fromJson));
 
-  /// Relationship analysis with strengths, challenges, and overall assessment.
+  /// The weighted relationship balance and further strengths and challenges that complement the interpretation.
   CalculateSynastryResponseAnalysis get analysis =>
       read(json, 'analysis', model(CalculateSynastryResponseAnalysis.fromJson));
 }
 
-/// Relationship analysis with strengths, challenges, and overall assessment.
+/// The weighted relationship balance and further strengths and challenges that complement the interpretation.
 extension type CalculateSynastryResponseAnalysis.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Overall relationship analysis narrative based on aspect patterns.
+  /// The weighted balance of ease and friction across the major inter-chart contacts, addressed to person 1.
   String get overall => read(json, 'overall', asString);
 
-  /// Areas where the relationship naturally thrives based on harmonious aspects.
+  /// Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair.
   List<String> get strengths => read(json, 'strengths', listOf(asString));
 
-  /// Potential friction points and growth opportunities from challenging aspects.
+  /// Relationship challenges from the leading hard major contacts, prioritizing those not covered in interpretation, with ways to meet the tension.
   List<String> get challenges => read(json, 'challenges', listOf(asString));
 }
 
@@ -8706,7 +8713,7 @@ extension type CalculateSynastryResponseInterAspectsItem.fromJson(
   /// Aspect nature: harmonious, challenging, or neutral.
   String get interpretation => read(json, 'interpretation', asString);
 
-  /// Aspect meaning with relationship-specific context for this planet pair.
+  /// The second-person reading of this contact, with reference name and nature, themes and relationship guidance.
   CalculateSynastryResponseInterAspectsItemMeaning? get meaning => readOrNull(
     json,
     'meaning',
@@ -8714,7 +8721,7 @@ extension type CalculateSynastryResponseInterAspectsItem.fromJson(
   );
 }
 
-/// Aspect meaning with relationship-specific context for this planet pair.
+/// The second-person reading of this contact, with reference name and nature, themes and relationship guidance.
 extension type CalculateSynastryResponseInterAspectsItemMeaning.fromJson(
   Map<String, Object?> json
 )
@@ -8722,7 +8729,7 @@ extension type CalculateSynastryResponseInterAspectsItemMeaning.fromJson(
   /// Aspect display name.
   String get name => read(json, 'name', asString);
 
-  /// Aspect meaning in short and long form.
+  /// The pair-specific reading of this contact in short and long form, addressed to person 1.
   CalculateSynastryResponseInterAspectsItemMeaningDescription get description =>
       read(
         json,
@@ -8732,26 +8739,38 @@ extension type CalculateSynastryResponseInterAspectsItemMeaning.fromJson(
         ),
       );
 
-  /// Keywords associated with this aspect type.
+  /// Themes of this contact drawn from both planets and the aspect.
   List<String> get keywords => read(json, 'keywords', listOf(asString));
 
-  /// How this aspect type is characterised in its reference card, in the requested language, exactly like the name, description and keywords beside it. Branch on the aspect-level interpretation field instead, which is always English.
+  /// How this aspect type is characterised in its reference card, in the requested language. Branch on the aspect-level interpretation field instead, which is always English.
   String get nature => read(json, 'nature', asString);
 
-  /// How this specific planetary pair aspect manifests in relationships.
+  /// A pair-specific way to keep this contact alive or meet its friction. Contacts between Uranus, Neptune and Pluto describe the shared generational backdrop.
   String get relationshipContext => read(json, 'relationshipContext', asString);
 }
 
-/// Aspect meaning in short and long form.
+/// The pair-specific reading of this contact in short and long form, addressed to person 1.
 extension type CalculateSynastryResponseInterAspectsItemMeaningDescription.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Brief aspect description.
+  /// The inter-chart contact and what it means for this planet pair, addressed to person 1.
   String get short => read(json, 'short', asString);
 
-  /// Detailed aspect description.
+  /// A second reading of this planet pair and how the contact shapes your relationship.
   String get long => read(json, 'long', asString);
+}
+
+/// A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
+extension type CalculateSynastryResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
+  String get summary => read(json, 'summary', asString);
+
+  /// A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+  String get detailed => read(json, 'detailed', asString);
 }
 
 /// Person 1 chart highlights: Ascendant, Sun sign, Moon sign, and plotting positions.
