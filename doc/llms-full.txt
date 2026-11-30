@@ -52,7 +52,7 @@ final result = await roxy.astrology.getMonthlyTropicalEphemeris(year: 2026, mont
 
 // Get current moon phase - Lunar phase calculator with zodiac sign
 final result = await roxy.astrology.getCurrentMoonPhase(date: '2025-12-18', time: '12:00:00', timezone: 'America/New_York');
-// Returns GetCurrentMoonPhaseResponse: date String, phase String, illumination num, age num, sign String, degree num, distance num, meaning GetCurrentMoonPhaseResponseMeaning?
+// Returns GetCurrentMoonPhaseResponse: date String, phase String, illumination num, age num, sign String, degree num, distance num, meaning GetCurrentMoonPhaseResponseMeaning?, interpretation GetCurrentMoonPhaseResponseInterpretation
 
 // Get upcoming moon phases - Next new moon, full moon, quarters
 final result = await roxy.astrology.getUpcomingMoonPhases(startDate: '2025-12-18', count: 8);
@@ -222,7 +222,7 @@ final result = await roxy.vedicAstrology.getMonthlyEphemeris(year: 2026, month: 
 
 // Get current Mahadasha, Antardasha, Pratyantardasha, Sookshma, Prana - Dasha Calculator API
 final result = await roxy.vedicAstrology.getCurrentDasha(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, datetime: '2026-08-23T13:47:46Z', focus: Focus.general);
-// Returns GetCurrentDashaResponse: houseThemes Map<String, List<String>>?, focus String?, moonNakshatra int, nakshatraName String, nakshatraLord String, moonLongitude num, ayanamsa num, ayanamsaType String, mahadasha GetCurrentDashaResponseMahadasha, antardasha GetCurrentDashaResponseAntardasha, pratyantardasha GetCurrentDashaResponsePratyantardasha, sookshmaDasha GetCurrentDashaResponseSookshmaDasha, pranaDasha GetCurrentDashaResponsePranaDasha, commonHouses GetCurrentDashaResponseCommonHouses?, remainingInMahadasha GetCurrentDashaResponseRemainingInMahadasha, remainingInAntardasha GetCurrentDashaResponseRemainingInAntardasha, remainingInPratyantardasha GetCurrentDashaResponseRemainingInPratyantardasha, remainingInSookshma GetCurrentDashaResponseRemainingInSookshma, remainingInPrana GetCurrentDashaResponseRemainingInPrana
+// Returns GetCurrentDashaResponse: houseThemes Map<String, List<String>>?, focus String?, moonNakshatra int, nakshatraName String, nakshatraLord String, moonLongitude num, ayanamsa num, ayanamsaType String, mahadasha GetCurrentDashaResponseMahadasha, antardasha GetCurrentDashaResponseAntardasha, pratyantardasha GetCurrentDashaResponsePratyantardasha, sookshmaDasha GetCurrentDashaResponseSookshmaDasha, pranaDasha GetCurrentDashaResponsePranaDasha, interpretation GetCurrentDashaResponseInterpretation, commonHouses GetCurrentDashaResponseCommonHouses?, remainingInMahadasha GetCurrentDashaResponseRemainingInMahadasha, remainingInAntardasha GetCurrentDashaResponseRemainingInAntardasha, remainingInPratyantardasha GetCurrentDashaResponseRemainingInPratyantardasha, remainingInSookshma GetCurrentDashaResponseRemainingInSookshma, remainingInPrana GetCurrentDashaResponseRemainingInPrana
 
 // Get all 9 Mahadasha periods (120-year cycle)
 final result = await roxy.vedicAstrology.getMajorDashas(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, focus: Focus.general);

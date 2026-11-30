@@ -18358,6 +18358,13 @@ extension type GetCurrentDashaResponse.fromJson(Map<String, Object?> json)
     model(GetCurrentDashaResponsePranaDasha.fromJson),
   );
 
+  /// Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
+  GetCurrentDashaResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(GetCurrentDashaResponseInterpretation.fromJson),
+  );
+
   /// Houses common to the significators of the running dasha lords. In KP a matter fructifies under lords that jointly signify the houses of that matter, so these two sets are what a prediction is checked against.
   GetCurrentDashaResponseCommonHouses? get commonHouses => readOrNull(
     json,
@@ -18424,8 +18431,8 @@ extension type GetCurrentDashaResponseAntardasha.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetCurrentDashaResponseAntardashaSignificators? get significators =>
@@ -18520,6 +18527,18 @@ extension type GetCurrentDashaResponseCommonHouses.fromJson(
       read(json, 'dashaBhuktiAntara', listOf(asInt));
 }
 
+/// Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
+extension type GetCurrentDashaResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
+  String get summary => read(json, 'summary', asString);
+
+  /// Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+  String get detailed => read(json, 'detailed', asString);
+}
+
 /// Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.
 extension type GetCurrentDashaResponseMahadasha.fromJson(
   Map<String, Object?> json
@@ -18541,8 +18560,8 @@ extension type GetCurrentDashaResponseMahadasha.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetCurrentDashaResponseMahadashaSignificators? get significators =>
@@ -18642,8 +18661,8 @@ extension type GetCurrentDashaResponsePranaDasha.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetCurrentDashaResponsePranaDashaSignificators? get significators =>
@@ -18755,8 +18774,8 @@ extension type GetCurrentDashaResponsePratyantardasha.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetCurrentDashaResponsePratyantardashaSignificators? get significators =>
@@ -18958,8 +18977,8 @@ extension type GetCurrentDashaResponseSookshmaDasha.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetCurrentDashaResponseSookshmaDashaSignificators? get significators =>
@@ -19082,6 +19101,25 @@ extension type GetCurrentMoonPhaseResponse.fromJson(Map<String, Object?> json)
     'meaning',
     model(GetCurrentMoonPhaseResponseMeaning.fromJson),
   );
+
+  /// Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
+  GetCurrentMoonPhaseResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(GetCurrentMoonPhaseResponseInterpretation.fromJson),
+  );
+}
+
+/// Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
+extension type GetCurrentMoonPhaseResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
+  String get summary => read(json, 'summary', asString);
+
+  /// Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+  String get detailed => read(json, 'detailed', asString);
 }
 
 /// Moon phase meaning and astrological interpretation. Includes energy direction, keywords, and guidance for this lunar phase.
@@ -19089,13 +19127,13 @@ extension type GetCurrentMoonPhaseResponseMeaning.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Moon phase display name.
+  /// Display name of the phase the reading covers, translated to the requested language: on the date a New Moon, First Quarter Moon, Full Moon or Last Quarter Moon is exact, that phase; otherwise the phase in progress. The canonical English value for logic is phase.
   String get name => read(json, 'name', asString);
 
   /// Moon phase emoji symbol.
   String get symbol => read(json, 'symbol', asString);
 
-  /// Astrological interpretation of this lunar phase and its influence on activities, emotions, and intentions.
+  /// Reading of this lunar phase with the Moon in its current sign: what the day favors, its gift, and its strain with the way through. Written to the reader in the second person; consecutive days in the same phase and sign read different text.
   String get description => read(json, 'description', asString);
 
   /// Key themes and activities aligned with this moon phase.
@@ -22100,8 +22138,8 @@ extension type GetMajorDashasResponseMahadashasItem.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetMajorDashasResponseMahadashasItemSignificators? get significators =>
@@ -23410,7 +23448,7 @@ extension type GetMoonCalendarResponseCalendarItem.fromJson(
   /// Calendar date (YYYY-MM-DD).
   String get date => read(json, 'date', asString);
 
-  /// Lunar phase name for this date.
+  /// Lunar phase name for this date, canonical English in every language. A quarter day carries New Moon, First Quarter Moon, Full Moon or Last Quarter Moon; other days Waxing Crescent Moon, Waxing Gibbous Moon, Waning Gibbous Moon or Waning Crescent Moon.
   String get phase => read(json, 'phase', asString);
 
   /// Moon illumination percentage (0-100) at noon on this date.
@@ -23773,8 +23811,8 @@ extension type GetPranaDashasResponsePranaDashasItem.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetPranaDashasResponsePranaDashasItemSignificators? get significators =>
@@ -23892,8 +23930,8 @@ extension type GetPranaDashasResponseSookshmaPeriod.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetPranaDashasResponseSookshmaPeriodSignificators? get significators =>
@@ -24048,8 +24086,8 @@ extension type GetPratyantardashasResponseAntardashaPeriod.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetPratyantardashasResponseAntardashaPeriodSignificators? get significators =>
@@ -24161,8 +24199,8 @@ extension type GetPratyantardashasResponsePratyantardashasItem.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetPratyantardashasResponsePratyantardashasItemSignificators?
@@ -25017,8 +25055,8 @@ extension type GetSookshmaDashasResponsePratyantardashaPeriod.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetSookshmaDashasResponsePratyantardashaPeriodSignificators?
@@ -25132,8 +25170,8 @@ extension type GetSookshmaDashasResponseSookshmaDashasItem.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetSookshmaDashasResponseSookshmaDashasItemSignificators? get significators =>
@@ -25287,8 +25325,8 @@ extension type GetSubDashasResponseAntardashasItem.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetSubDashasResponseAntardashasItemSignificators? get significators =>
@@ -25394,8 +25432,8 @@ extension type GetSubDashasResponseMahadashaPeriod.fromJson(
   String? get nominalStartDate =>
       readOrNull(json, 'nominalStartDate', asString);
 
-  /// Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-  String? get interpretation => readOrNull(json, 'interpretation', asString);
+  /// Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
   GetSubDashasResponseMahadashaPeriodSignificators? get significators =>
@@ -25689,7 +25727,7 @@ extension type GetUpcomingMoonPhasesResponsePhasesItem.fromJson(
   /// Date of this moon phase transition (YYYY-MM-DD).
   String get date => read(json, 'date', asString);
 
-  /// Lunar phase name (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon).
+  /// Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
   String get phase => read(json, 'phase', asString);
 }
 
