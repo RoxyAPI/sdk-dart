@@ -1142,7 +1142,7 @@ final result = await roxy.crystals.listCrystalPlanets();
 final result = await roxy.crystals.listCrystals(chakra: Chakra.heart, zodiac: Zodiac.pisces, element: Element.water, color: 'pink', planet: 'Venus', limit: 20, offset: 0);
 // Returns ListCrystalsResponse: total num, limit num, offset num, crystals List<ListCrystalsResponseCrystalsItem>
 
-// Get crystal by id - Crystal healing properties API
+// Get crystal by id - Crystal meanings API
 final result = await roxy.crystals.getCrystal(id: 'amethyst');
 // Returns GetCrystalResponse: name String, id String, imageUrl String?, description String, meaning GetCrystalResponseMeaning, chakras List<String>, zodiacSigns List<String>?, planet String?, elements List<String>?, colors List<String>?, hardness num, numericalVibration num, keywords List<String>?, birthMonth num?, affirmation String, pairsWith List<String>
 ```

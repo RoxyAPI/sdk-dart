@@ -10095,7 +10095,7 @@ extension type CastCareerSpreadResponse.fromJson(Map<String, Object?> json)
     listOf(model(CastCareerSpreadResponsePositionsItem.fromJson)),
   );
 
-  /// Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+  /// The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
   String? get summary => readOrNull(json, 'summary', asString);
 }
 
@@ -10109,7 +10109,7 @@ extension type CastCareerSpreadResponsePositionsItem.fromJson(
   /// Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
   String get name => read(json, 'name', asString);
 
-  /// Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+  /// The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// `card`
@@ -10134,7 +10134,7 @@ extension type CastCelticCrossResponse.fromJson(Map<String, Object?> json)
     listOf(model(CastCelticCrossResponsePositionsItem.fromJson)),
   );
 
-  /// Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+  /// The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
   String? get summary => readOrNull(json, 'summary', asString);
 }
 
@@ -10148,7 +10148,7 @@ extension type CastCelticCrossResponsePositionsItem.fromJson(
   /// Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
   String get name => read(json, 'name', asString);
 
-  /// Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+  /// The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// `card`
@@ -10195,7 +10195,7 @@ extension type CastCustomSpreadResponsePositionsItem.fromJson(
   /// Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
   String get name => read(json, 'name', asString);
 
-  /// Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+  /// The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// `card`
@@ -10384,7 +10384,7 @@ extension type CastLoveSpreadResponse.fromJson(Map<String, Object?> json)
     listOf(model(CastLoveSpreadResponsePositionsItem.fromJson)),
   );
 
-  /// Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+  /// The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
   String? get summary => readOrNull(json, 'summary', asString);
 }
 
@@ -10398,7 +10398,7 @@ extension type CastLoveSpreadResponsePositionsItem.fromJson(
   /// Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
   String get name => read(json, 'name', asString);
 
-  /// Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+  /// The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// `card`
@@ -10444,7 +10444,7 @@ extension type CastThreeCardResponse.fromJson(Map<String, Object?> json)
     listOf(model(CastThreeCardResponsePositionsItem.fromJson)),
   );
 
-  /// Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+  /// The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
   String? get summary => readOrNull(json, 'summary', asString);
 }
 
@@ -10458,7 +10458,7 @@ extension type CastThreeCardResponsePositionsItem.fromJson(
   /// Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
   String get name => read(json, 'name', asString);
 
-  /// Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+  /// The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// `card`
@@ -11120,7 +11120,7 @@ extension type DrawnCard.fromJson(Map<String, Object?> json) implements Object {
   /// Position index of this card in the draw sequence (1-based). Useful for mapping cards to spread positions.
   num get position => read(json, 'position', asNum);
 
-  /// True if the card was drawn reversed (upside down). Reversed cards carry modified or blocked energy compared to upright position.
+  /// True if the card was drawn reversed (upside down). Each card has its own reversed meaning, read through the position it lands in.
   bool get reversed => read(json, 'reversed', asBool);
 
   /// Key themes and concepts associated with this card in its current orientation (upright or reversed).
@@ -16498,7 +16498,7 @@ extension type GenerateSolarReturnResponseInterpretation.fromJson(
   /// Explanation of how to use solar return charts for annual forecasting, identifying yearly themes, and timing predictions.
   String get purpose => read(json, 'purpose', asString);
 
-  /// Key life areas and themes highlighted by this solar return chart. Focus on these for the birthday year.
+  /// Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).
   List<String> get keyThemes => read(json, 'keyThemes', listOf(asString));
 }
 
@@ -17839,7 +17839,7 @@ extension type GetBirthstonesResponse.fromJson(Map<String, Object?> json)
   /// Number of birthstone crystals for this month.
   num get total => read(json, 'total', asNum);
 
-  /// Birthstone crystals for this month. Call /crystals/{id} for full healing properties.
+  /// Birthstone crystals for this month. Call /crystals/{id} for full meanings.
   List<GetBirthstonesResponseCrystalsItem> get crystals => read(
     json,
     'crystals',
@@ -18112,7 +18112,7 @@ extension type GetCrystalPairingsResponsePairingsItem.fromJson(
   /// Chakra associations for the paired crystal.
   List<String> get chakras => read(json, 'chakras', listOf(asString));
 
-  /// Healing property keywords for the paired crystal. Null when keyword data is unavailable.
+  /// Theme keywords for the paired crystal. Null when keyword data is unavailable.
   List<String>? get keywords => readOrNull(json, 'keywords', listOf(asString));
 }
 
@@ -18127,10 +18127,10 @@ extension type GetCrystalResponse.fromJson(Map<String, Object?> json)
   /// URL to a high-quality crystal photograph. Use for visual crystal guides, product listings, and crystal identification features.
   String? get imageUrl => readOrNull(json, 'imageUrl', asString);
 
-  /// Overview of the crystal covering its primary healing purpose, spiritual significance, and key benefits.
+  /// Overview of the crystal: what the stone is, where it comes from, and its place in crystal lore.
   String get description => read(json, 'description', asString);
 
-  /// Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.
+  /// Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.
   GetCrystalResponseMeaning get meaning =>
       read(json, 'meaning', model(GetCrystalResponseMeaning.fromJson));
 
@@ -18156,7 +18156,7 @@ extension type GetCrystalResponse.fromJson(Map<String, Object?> json)
   /// Numerological vibration number linking this crystal to numerology meanings. Connects crystal healing with numerology practice.
   num get numericalVibration => read(json, 'numericalVibration', asNum);
 
-  /// Keywords capturing the core healing properties and spiritual themes of this crystal. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
+  /// Keywords capturing the core themes of this crystal in crystal lore. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
   List<String>? get keywords => readOrNull(json, 'keywords', listOf(asString));
 
   /// Birth month (1-12) if this crystal is a traditional birthstone. Null if not a birthstone. January is 1, December is 12.
@@ -18165,20 +18165,20 @@ extension type GetCrystalResponse.fromJson(Map<String, Object?> json)
   /// Positive affirmation aligned with this crystal energy. Use for meditation, journaling, or daily affirmation features.
   String get affirmation => read(json, 'affirmation', asString);
 
-  /// Crystal identifiers that pair well with this stone for enhanced healing combinations. Use for crystal grid and pairing recommendations.
+  /// Crystal identifiers that pair well with this stone as complementary combinations. Use for crystal grid and pairing recommendations.
   List<String> get pairsWith => read(json, 'pairsWith', listOf(asString));
 }
 
-/// Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.
+/// Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.
 extension type GetCrystalResponseMeaning.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Spiritual and metaphysical healing properties including energy work, meditation benefits, and higher consciousness connections. Null when spiritual interpretation is unavailable.
+  /// Spiritual and metaphysical associations from crystal lore: chakra placement, meditation and contemplative practice. Null when spiritual interpretation is unavailable.
   String? get spiritual => readOrNull(json, 'spiritual', asString);
 
-  /// Emotional healing properties including stress relief, relationship support, and emotional balance benefits.
+  /// Emotional and psychological qualities crystal tradition associates with this stone.
   String get emotional => read(json, 'emotional', asString);
 
-  /// Physical healing associations traditionally attributed to this crystal in crystal healing practice. Null when physical healing data is unavailable.
+  /// The stone in practice: how it is traditionally worn, carried, placed and cared for, with any handling or water safety note. Null when unavailable.
   String? get physical => readOrNull(json, 'physical', asString);
 }
 
@@ -18196,7 +18196,7 @@ extension type GetCrystalsByChakraResponse.fromJson(Map<String, Object?> json)
   /// Number of crystals skipped.
   num get offset => read(json, 'offset', asNum);
 
-  /// Crystal summaries for this chakra. Call /crystals/{id} for full healing properties.
+  /// Crystal summaries for this chakra. Call /crystals/{id} for full meanings.
   List<GetCrystalsByChakraResponseCrystalsItem> get crystals => read(
     json,
     'crystals',
@@ -18235,7 +18235,7 @@ extension type GetCrystalsByElementResponse.fromJson(Map<String, Object?> json)
   /// Number of crystals skipped.
   num get offset => read(json, 'offset', asNum);
 
-  /// Crystal summaries for this element. Call /crystals/{id} for full healing properties.
+  /// Crystal summaries for this element. Call /crystals/{id} for full meanings.
   List<GetCrystalsByElementResponseCrystalsItem> get crystals => read(
     json,
     'crystals',
@@ -18274,7 +18274,7 @@ extension type GetCrystalsByZodiacResponse.fromJson(Map<String, Object?> json)
   /// Number of crystals skipped.
   num get offset => read(json, 'offset', asNum);
 
-  /// Crystal summaries for this zodiac sign. Call /crystals/{id} for full healing properties.
+  /// Crystal summaries for this zodiac sign. Call /crystals/{id} for full meanings.
   List<GetCrystalsByZodiacResponseCrystalsItem> get crystals => read(
     json,
     'crystals',
@@ -19569,13 +19569,13 @@ extension type GetDailyCrystalResponse.fromJson(Map<String, Object?> json)
   /// Display name of the crystal selected for this date.
   String get name => read(json, 'name', asString);
 
-  /// URL-safe identifier. Call /crystals/{id} for full healing properties.
+  /// URL-safe identifier. Call /crystals/{id} for full meanings.
   String get id => read(json, 'id', asString);
 
   /// URL to crystal photograph. Use for daily crystal card display and visual features.
   String? get imageUrl => readOrNull(json, 'imageUrl', asString);
 
-  /// Overview of the crystal covering primary healing purpose and benefits.
+  /// Overview of the crystal: what the stone is and its place in crystal lore.
   String get description => read(json, 'description', asString);
 
   /// Chakra energy centers this crystal resonates with for energy healing practice.
@@ -24300,13 +24300,13 @@ extension type GetRandomCrystalResponse.fromJson(Map<String, Object?> json)
   /// Display name of the randomly selected crystal.
   String get name => read(json, 'name', asString);
 
-  /// URL-safe identifier. Call /crystals/{id} for full healing properties.
+  /// URL-safe identifier. Call /crystals/{id} for full meanings.
   String get id => read(json, 'id', asString);
 
   /// URL to crystal photograph for visual display.
   String? get imageUrl => readOrNull(json, 'imageUrl', asString);
 
-  /// Overview of the crystal covering primary healing purpose and benefits.
+  /// Overview of the crystal: what the stone is and its place in crystal lore.
   String get description => read(json, 'description', asString);
 
   /// Chakra energy centers this crystal resonates with.
@@ -33591,7 +33591,7 @@ extension type SearchCrystalsResponse.fromJson(Map<String, Object?> json)
   /// Number of crystals skipped.
   num get offset => read(json, 'offset', asNum);
 
-  /// Matching crystal summaries. Call /crystals/{id} for full healing properties.
+  /// Matching crystal summaries. Call /crystals/{id} for full meanings.
   List<SearchCrystalsResponseCrystalsItem> get crystals => read(
     json,
     'crystals',
