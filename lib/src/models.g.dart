@@ -523,10 +523,10 @@ extension type AspectPatternsResponsePatternsItem.fromJson(
 
 extension type AspectsResponse.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Date used for this aspect calculation (YYYY-MM-DD).
+  /// Date used for this aspect calculation, on the clock of the request timezone (YYYY-MM-DD).
   String get date => read(json, 'date', asString);
 
-  /// Time used for this calculation (HH:MM:SS).
+  /// Time used for this calculation, on the clock of the request timezone (HH:MM:SS).
   String get time => read(json, 'time', asString);
 
   /// Timezone offset from UTC in decimal hours.
@@ -948,7 +948,7 @@ extension type BasicCard.fromJson(Map<String, Object?> json) implements Object {
   /// Card number within its arcana. Major Arcana: 0 (Fool) through 21 (World). Minor Arcana: 1 (Ace) through 14 (King).
   num get number => read(json, 'number', asNum);
 
-  /// URL to the tarot card artwork image in the Rider-Waite-Smith style.
+  /// Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
   String get imageUrl => read(json, 'imageUrl', asString);
 }
 
@@ -1065,10 +1065,10 @@ extension type BhavChalitResponse.fromJson(Map<String, Object?> json)
   /// House frame used to build the bhavas. Always sripati for the Chalit chart.
   String get houseSystem => read(json, 'houseSystem', asString);
 
-  /// Sidereal Lahiri Ascendant in degrees. The madhya of bhava 1.
+  /// Sidereal Ascendant in degrees, in the frame reported by `frame`. The madhya of bhava 1.
   num get ascendant => read(json, 'ascendant', asNum);
 
-  /// Sidereal Lahiri Midheaven in degrees. The madhya of bhava 10.
+  /// Sidereal Midheaven in degrees, in the frame reported by `frame`. The madhya of bhava 10.
   num get midheaven => read(json, 'midheaven', asNum);
 
   /// The twelve Sripati bhavas in order with their boundaries and occupants.
@@ -1137,13 +1137,16 @@ extension type BhavChalitResponseGrahasItem.fromJson(Map<String, Object?> json)
   /// Graha name. All nine are placed, the seven classical grahas plus the lunar nodes Rahu and Ketu.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal Lahiri longitude in degrees.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign the graha occupies. Identical to the Rashi (D1) chart.
   String get rashi => read(json, 'rashi', asString);
 
-  /// Bhava the graha falls in under the unequal Sripati cusps. This is the Bhav Chalit placement and the reason the chart exists.
+  /// Degree within the rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
+
+  /// Chalit house 1-12: the bhava the graha falls in under the unequal Sripati cusps, the same numbering as house on bhavas. This is the Bhav Chalit placement and the reason the chart exists; it can differ from rashiHouse, the whole-sign house the birth chart reports.
   num get bhava => read(json, 'bhava', asNum);
 
   /// House the same graha occupies in the whole-sign Rashi chart, counted from the Lagna sign. Returned alongside bhava so the difference is visible without a second request.
@@ -1348,8 +1351,11 @@ extension type BirthChartResponseAquariusSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseAquariusSignsItemNakshatra get nakshatra => read(
@@ -1411,8 +1417,11 @@ extension type BirthChartResponseAriesSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseAriesSignsItemNakshatra get nakshatra => read(
@@ -1474,8 +1483,11 @@ extension type BirthChartResponseCancerSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseCancerSignsItemNakshatra get nakshatra => read(
@@ -1537,8 +1549,11 @@ extension type BirthChartResponseCapricornSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseCapricornSignsItemNakshatra get nakshatra => read(
@@ -1624,8 +1639,11 @@ extension type BirthChartResponseGeminiSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseGeminiSignsItemNakshatra get nakshatra => read(
@@ -1726,8 +1744,11 @@ extension type BirthChartResponseLeoSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseLeoSignsItemNakshatra get nakshatra => read(
@@ -1789,8 +1810,11 @@ extension type BirthChartResponseLibraSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseLibraSignsItemNakshatra get nakshatra => read(
@@ -1832,7 +1856,7 @@ extension type BirthChartResponseLibraSignsItemNakshatra.fromJson(
   String get lord => read(json, 'lord', asString);
 }
 
-/// One graha placement: rashi, sidereal longitude, nakshatra with pada and lord, whole-sign bhava, retrogression, and the Baladi, Jagradadi and Deeptadi avastha states.
+/// One graha placement: rashi, degree in rashi, sidereal longitude, nakshatra with pada and lord, whole-sign bhava, retrogression, and the Baladi, Jagradadi and Deeptadi avastha states.
 extension type BirthChartResponseMetaValue.fromJson(Map<String, Object?> json)
     implements Object {
   /// Planet (graha) name. One of 9 Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) or Lagna (Ascendant). Used for matching transits and dasha lords to natal positions.
@@ -1841,7 +1865,10 @@ extension type BirthChartResponseMetaValue.fromJson(Map<String, Object?> json)
   /// Zodiac sign (rashi) the planet occupies in the birth chart. One of 12 Vedic rashis from Aries (Mesha) to Pisces (Meena).
   String get rashi => read(json, 'rashi', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Precise position used for aspect calculations, divisional chart mapping, and transit analysis.
+  /// Degree within the rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
+
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Precise position used for aspect calculations, divisional chart mapping, and transit analysis.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Nakshatra (lunar mansion) data for this planet. Nakshatras are the 27-fold division of the zodiac central to Vedic timing and compatibility systems.
@@ -1968,7 +1995,7 @@ extension type BirthChartResponseModernPlanetsItem.fromJson(
   /// Zodiac sign (rashi) the body occupies.
   String get rashi => read(json, 'rashi', asString);
 
-  /// Degrees advanced into the sign, 0 to 30. This is the figure a chart displays beside the sign.
+  /// Degree within the rashi (0-29.999).
   num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// Nakshatra placement. Reported because it is purely positional; it does not imply the body participates in Vimshottari dasha, which is built on the Moon alone.
@@ -2020,8 +2047,11 @@ extension type BirthChartResponsePiscesSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponsePiscesSignsItemNakshatra get nakshatra => read(
@@ -2100,8 +2130,11 @@ extension type BirthChartResponseSagittariusSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseSagittariusSignsItemNakshatra get nakshatra => read(
@@ -2163,8 +2196,11 @@ extension type BirthChartResponseScorpioSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseScorpioSignsItemNakshatra get nakshatra => read(
@@ -2226,8 +2262,11 @@ extension type BirthChartResponseTaurusSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseTaurusSignsItemNakshatra get nakshatra => read(
@@ -2289,8 +2328,11 @@ extension type BirthChartResponseVirgoSignsItem.fromJson(
   /// Planet (graha) placed in this sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within this rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// `nakshatra`
   BirthChartResponseVirgoSignsItemNakshatra get nakshatra => read(
@@ -4998,7 +5040,7 @@ extension type CalculateCompatibilityResponsePersonsPerson1Mars.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5010,7 +5052,7 @@ extension type CalculateCompatibilityResponsePersonsPerson1Moon.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5022,7 +5064,7 @@ extension type CalculateCompatibilityResponsePersonsPerson1Sun.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5034,7 +5076,7 @@ extension type CalculateCompatibilityResponsePersonsPerson1Venus.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5080,7 +5122,7 @@ extension type CalculateCompatibilityResponsePersonsPerson2Mars.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5092,7 +5134,7 @@ extension type CalculateCompatibilityResponsePersonsPerson2Moon.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5104,7 +5146,7 @@ extension type CalculateCompatibilityResponsePersonsPerson2Sun.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5116,7 +5158,7 @@ extension type CalculateCompatibilityResponsePersonsPerson2Venus.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Zodiac sign this planet occupies in the tropical zodiac.
+  /// Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
   String get sign => read(json, 'sign', asString);
 
   /// Degree within the zodiac sign (0-29.999).
@@ -5564,10 +5606,14 @@ extension type CalculateDayMasterStrengthResponseFiveElementsItem.fromJson(
 
 extension type CalculateDrishtiResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+  CalculateDrishtiResponseFrame get frame =>
+      read(json, 'frame', model(CalculateDrishtiResponseFrame.fromJson));
+
   /// Chart time the aspects were calculated for, echoed back as the local wall clock of the request (ISO 8601, no offset). This is the `date` and `time` you sent, NOT a UTC instant: hold them fixed and vary `timezone` and every longitude moves while this field does not. Combine it with the `timezone` you sent to recover the absolute moment.
   String get datetime => read(json, 'datetime', asString);
 
-  /// Sidereal positions of all 9 planets at the given time.
+  /// Positions of all 9 planets at the given time, in the frame reported by `frame`.
   List<CalculateDrishtiResponsePlanetsItem> get planets => read(
     json,
     'planets',
@@ -5645,6 +5691,16 @@ extension type CalculateDrishtiResponseAspectsItem.fromJson(
   num get orb => read(json, 'orb', asNum);
 }
 
+/// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type CalculateDrishtiResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the chart time. Subtract it back to recover the tropical positions.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 extension type CalculateDrishtiResponseMutualAspectsItem.fromJson(
   Map<String, Object?> json
 )
@@ -5666,11 +5722,14 @@ extension type CalculateDrishtiResponsePlanetsItem.fromJson(
   /// Planet name (Sun through Ketu, all 9 Vedic grahas).
   String get name => read(json, 'name', asString);
 
-  /// Sidereal longitude in degrees (0-360).
+  /// Longitude in degrees (0-360), in the frame reported by `frame`.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Vedic zodiac sign (rashi) the planet occupies.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 }
 
 extension type CalculateDualResponse.fromJson(Map<String, Object?> json)
@@ -8823,6 +8882,9 @@ extension type CalculateSynastryResponsePerson1Ascendant.fromJson(
 
   /// Degree within the Ascendant sign (0-29.999).
   num get degree => read(json, 'degree', asNum);
+
+  /// Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets\[\].longitude, so it plots on the same wheel.
+  num get longitude => read(json, 'longitude', asNum);
 }
 
 extension type CalculateSynastryResponsePerson1PlanetsItem.fromJson(
@@ -8907,6 +8969,9 @@ extension type CalculateSynastryResponsePerson2Ascendant.fromJson(
 
   /// Degree within the Ascendant sign (0-29.999).
   num get degree => read(json, 'degree', asNum);
+
+  /// Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets\[\].longitude, so it plots on the same wheel.
+  num get longitude => read(json, 'longitude', asNum);
 }
 
 extension type CalculateSynastryResponsePerson2PlanetsItem.fromJson(
@@ -9062,7 +9127,7 @@ extension type CalculateTransitAspectsResponse.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Date and time of the transit calculation.
+  /// Date and time of the transit calculation (YYYY-MM-DD HH:MM:SS), on the clock of the natal chart timezone at the transit date.
   String get transitDate => read(json, 'transitDate', asString);
 
   /// House system actually used for the natal cusps behind every house number in this response. Differs from the requested system only above the polar circle, where quadrant systems fall back to Whole Sign.
@@ -9452,10 +9517,10 @@ extension type CalculateTransitResponse.fromJson(Map<String, Object?> json)
 /// The zodiac frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. Sidereal requests report the Lahiri ayanamsa, read at the birth instant; the transit positions use the same named frame resolved at their own instant, which moves by about 50 arcseconds a year. A tropical request reports "tropical" with 0 degrees subtracted, which is the one case a Vedic table can otherwise be rendered in the wrong zodiac with nothing on screen saying so.
 extension type CalculateTransitResponseFrame.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  /// Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
   String get ayanamsa => read(json, 'ayanamsa', asString);
 
-  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  /// Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the birth instant; the transit positions use the same named frame resolved at their own instant. Subtract it back to recover the tropical positions.
   num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
@@ -9489,11 +9554,14 @@ extension type CalculateTransitResponseNatalPlanetsItem.fromJson(
   /// Graha name, Sun through Ketu. The Lagna is not one of these entries; it is a house frame rather than a body, and the natal house numbers on every entry are counted from it.
   String get name => read(json, 'name', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Natal longitude in degrees (0-360), in the frame reported by `frame`.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Vedic zodiac sign (rashi) the planet occupies in the birth chart.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Bhava (house) number 1-12, counted whole-sign from the Lagna (house 1 is the Lagna rashi).
   num get house => read(json, 'house', asNum);
@@ -9506,11 +9574,14 @@ extension type CalculateTransitResponseTransitingPlanetsItem.fromJson(
   /// Transiting planet name.
   String get name => read(json, 'name', asString);
 
-  /// Current sidereal longitude of the transiting planet.
+  /// Longitude of the transiting planet at the transit datetime, in degrees (0-360), in the frame reported by `frame`.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Current zodiac sign of the transiting planet.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Which natal house (whole-sign bhava counted from the Lagna) this graha is currently transiting through. This is the Lagna reading of the transit, which is what a transit chart drawn over the birth chart shows. For the house classical Gochara is judged from, read houseFromMoon instead.
   num get natalHouse => read(json, 'natalHouse', asNum);
@@ -10013,7 +10084,7 @@ extension type Card.fromJson(Map<String, Object?> json) implements Object {
   CardReversed get reversed =>
       read(json, 'reversed', model(CardReversed.fromJson));
 
-  /// URL to the tarot card artwork image in the Rider-Waite-Smith style.
+  /// Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
   String get imageUrl => read(json, 'imageUrl', asString);
 }
 
@@ -10511,7 +10582,7 @@ extension type CastYesNoResponseCard.fromJson(Map<String, Object?> json)
   /// Key themes and concepts associated with this card in its current orientation (upright or reversed).
   List<String> get keywords => read(json, 'keywords', listOf(asString));
 
-  /// URL to the tarot card artwork image.
+  /// Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
   String get imageUrl => read(json, 'imageUrl', asString);
 }
 
@@ -10979,8 +11050,11 @@ extension type DivisionalChartResponseChartAriesSignsItem.fromJson(
   /// Planet (graha) placed in this divisional sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Original sidereal longitude in degrees (0-360), same as the D1 birth chart. Preserved for cross-chart reference.
+  /// D1 sidereal longitude in degrees (0-360), carried over from the birth chart for cross-chart reference.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degrees advanced into this divisional sign, 0 to 30. The figure a varga chart displays beside the sign. Absent on D30.
+  num? get degreeInRashi => readOrNull(json, 'degreeInRashi', asNum);
 
   /// Nakshatra (lunar mansion) data for this planet, carried over from the D1 chart.
   DivisionalChartResponseChartAriesSignsItemNakshatra get nakshatra => read(
@@ -11014,7 +11088,7 @@ extension type DivisionalChartResponseChartAriesSignsItemNakshatra.fromJson(
   String get lord => read(json, 'lord', asString);
 }
 
-/// One graha as the requested varga places it: the divisional rashi and house, with the D1 longitude and nakshatra carried over so a Vargottama check needs no second call.
+/// One graha as the requested varga places it: the divisional rashi, degree and house, with the D1 longitude and nakshatra carried over so a Vargottama check needs no second call.
 extension type DivisionalChartResponseChartMetaValue.fromJson(
   Map<String, Object?> json
 )
@@ -11025,7 +11099,10 @@ extension type DivisionalChartResponseChartMetaValue.fromJson(
   /// Zodiac sign (rashi) the planet occupies in this divisional chart. May differ from the D1 birth chart sign. Comparing D1 and divisional rashi reveals Vargottama status and domain-specific strengths.
   String get rashi => read(json, 'rashi', asString);
 
-  /// Original sidereal longitude in degrees (0-360) using Lahiri ayanamsa, same as D1 birth chart. Sign placement changes per division but longitude is preserved for cross-chart reference.
+  /// Degrees advanced into the divisional sign, 0 to 30. This is the figure a varga chart displays beside the sign: the D1 degree within its rashi multiplied by the division number. Absent on D30, whose unequal segments define no degree.
+  num? get degreeInRashi => readOrNull(json, 'degreeInRashi', asNum);
+
+  /// D1 sidereal longitude in degrees (0-360), in the frame reported by `frame`. Carried over from the birth chart for cross-chart reference; it is not a position in the divisional sign, which is `degreeInRashi`.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Nakshatra (lunar mansion) data for this planet. Nakshatras are the 27-fold division of the zodiac central to Vedic timing and compatibility systems.
@@ -11144,7 +11221,7 @@ extension type DrawnCard.fromJson(Map<String, Object?> json) implements Object {
   /// Spiritual interpretation for the drawn orientation. Covers personal growth, inner wisdom, soul purpose, and metaphysical development.
   String? get spirituality => readOrNull(json, 'spirituality', asString);
 
-  /// URL to the tarot card artwork image.
+  /// Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
   String get imageUrl => read(json, 'imageUrl', asString);
 }
 
@@ -18326,6 +18403,10 @@ extension type GetCurrentDashaResponse.fromJson(Map<String, Object?> json)
   /// Ayanamsa system used, echoing the request field. One of "lahiri", "kp-newcomb", "kp-old" or "custom". Echoed so a client can confirm which frame produced these dates without re-deriving it. When it reads "custom" the ayanamsa field above carries the exact value you supplied.
   String get ayanamsaType => read(json, 'ayanamsaType', asString);
 
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetCurrentDashaResponseFrame get frame =>
+      read(json, 'frame', model(GetCurrentDashaResponseFrame.fromJson));
+
   /// Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.
   GetCurrentDashaResponseMahadasha get mahadasha =>
       read(json, 'mahadasha', model(GetCurrentDashaResponseMahadasha.fromJson));
@@ -18451,7 +18532,7 @@ extension type GetCurrentDashaResponseAntardashaSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -18527,6 +18608,16 @@ extension type GetCurrentDashaResponseCommonHouses.fromJson(
       read(json, 'dashaBhuktiAntara', listOf(asInt));
 }
 
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetCurrentDashaResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 /// Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
 extension type GetCurrentDashaResponseInterpretation.fromJson(
   Map<String, Object?> json
@@ -18577,7 +18668,7 @@ extension type GetCurrentDashaResponseMahadashaSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -18690,7 +18781,7 @@ extension type GetCurrentDashaResponsePranaDashaSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -18797,7 +18888,7 @@ extension type GetCurrentDashaResponsePratyantardashaSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -19003,7 +19094,7 @@ extension type GetCurrentDashaResponseSookshmaDashaSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -19074,7 +19165,7 @@ extension type GetCurrentDashaResponseSookshmaDashaSignificatorsStrength.fromJso
 
 extension type GetCurrentMoonPhaseResponse.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Date of this moon phase calculation (YYYY-MM-DD).
+  /// Requested date (YYYY-MM-DD) in the request timezone; with `date` omitted, today in that timezone.
   String get date => read(json, 'date', asString);
 
   /// Current lunar phase name. One of: New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon.
@@ -21574,6 +21665,10 @@ extension type GetDoshaResponseSourcesItem.fromJson(Map<String, Object?> json)
 
 extension type GetEclipticCrossingsResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetEclipticCrossingsResponseFrame get frame =>
+      read(json, 'frame', model(GetEclipticCrossingsResponseFrame.fromJson));
+
   /// Year scanned for ecliptic crossings.
   num get year => read(json, 'year', asNum);
 
@@ -21610,7 +21705,7 @@ extension type GetEclipticCrossingsResponseEventsItem.fromJson(
   /// Ascending = planet moves from south to north of the ecliptic. Descending = north to south.
   String get direction => read(json, 'direction', asString);
 
-  /// Longitude of the planet at the moment of crossing, in the requested coordinateSystem: sidereal (Lahiri ayanamsa) by default, tropical when asked.
+  /// Longitude of the planet at the moment of crossing, in degrees (0-360), in the frame reported by `frame`: sidereal (Lahiri ayanamsa) by default, tropical when coordinateSystem asks for it.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign the planet occupies at the crossing, read in the same coordinateSystem as longitude: the rashi under sidereal, the tropical sign under tropical. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use signLocalized for anything a reader sees.
@@ -21618,6 +21713,21 @@ extension type GetEclipticCrossingsResponseEventsItem.fromJson(
 
   /// Zodiac sign name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat sign exactly.
   String? get signLocalized => readOrNull(json, 'signLocalized', asString);
+
+  /// Degree within the zodiac sign at the crossing (0-29.999).
+  num get degree => read(json, 'degree', asNum);
+}
+
+/// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetEclipticCrossingsResponseFrame.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at 00:00 UTC on 1 January of the year; each crossing subtracts Lahiri read at its own instant, which moves about 50 arcseconds across a year. Subtract it back to recover the tropical positions.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 extension type GetFieldLabelsResponse.fromJson(Map<String, Object?> json)
@@ -22002,6 +22112,10 @@ extension type GetKuaNumberResponseTrigram.fromJson(Map<String, Object?> json)
 
 extension type GetLunarAspectsResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetLunarAspectsResponseFrame get frame =>
+      read(json, 'frame', model(GetLunarAspectsResponseFrame.fromJson));
+
   /// Year of the lunar aspect analysis. Echoes the year that was requested, or the current UTC year when it was omitted.
   num get year => read(json, 'year', asNum);
 
@@ -22047,11 +22161,21 @@ extension type GetLunarAspectsResponseEventsItem.fromJson(
   /// Actual angular distance between Moon and the aspected planet in degrees.
   num get distance => read(json, 'distance', asNum);
 
-  /// Sidereal longitude of the Moon at the time of aspect (Lahiri ayanamsa).
+  /// Longitude of the Moon at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
   num get moonLongitude => read(json, 'moonLongitude', asNum);
 
-  /// Sidereal longitude of the aspected planet at the time of aspect.
+  /// Longitude of the aspected planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
   num get planetLongitude => read(json, 'planetLongitude', asNum);
+}
+
+/// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetLunarAspectsResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 extension type GetMajorDashasResponse.fromJson(Map<String, Object?> json)
@@ -22080,6 +22204,10 @@ extension type GetMajorDashasResponse.fromJson(Map<String, Object?> json)
 
   /// Ayanamsa system used, echoing the request field. One of "lahiri", "kp-newcomb", "kp-old" or "custom". Echoed so a client can confirm which frame produced these dates without re-deriving it. When it reads "custom" the ayanamsa field above carries the exact value you supplied.
   String get ayanamsaType => read(json, 'ayanamsaType', asString);
+
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetMajorDashasResponseFrame get frame =>
+      read(json, 'frame', model(GetMajorDashasResponseFrame.fromJson));
 
   /// Remaining balance of the first Mahadasha at birth. Based on Moon degree within the birth nakshatra. partial dasha already elapsed before birth.
   GetMajorDashasResponseBirthDashaBalance get birthDashaBalance => read(
@@ -22115,6 +22243,16 @@ extension type GetMajorDashasResponseBirthDashaBalance.fromJson(
 
   /// Total remaining days in this dasha period. Useful for progress calculations.
   num get totalDays => read(json, 'totalDays', asNum);
+}
+
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetMajorDashasResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 /// Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.
@@ -22155,7 +22293,7 @@ extension type GetMajorDashasResponseMahadashasItemSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -22576,6 +22714,10 @@ extension type GetMonthlyAlmanacResponseSolarTermsItem.fromJson(
 
 extension type GetMonthlyAspectsResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetMonthlyAspectsResponseFrame get frame =>
+      read(json, 'frame', model(GetMonthlyAspectsResponseFrame.fromJson));
+
   /// Year of the aspect analysis. Echoes the year that was requested, or the current UTC year when it was omitted.
   num get year => read(json, 'year', asNum);
 
@@ -22629,11 +22771,23 @@ extension type GetMonthlyAspectsResponseEventsItem.fromJson(
   /// Actual angular distance between the two planets in degrees at closest approach.
   num get distance => read(json, 'distance', asNum);
 
-  /// Sidereal longitude of the first planet at time of aspect (Lahiri ayanamsa).
+  /// Longitude of the first planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
   num get planet1Longitude => read(json, 'planet1Longitude', asNum);
 
-  /// Sidereal longitude of the second planet at time of aspect.
+  /// Longitude of the second planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
   num get planet2Longitude => read(json, 'planet2Longitude', asNum);
+}
+
+/// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetMonthlyAspectsResponseFrame.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 extension type GetMonthlyDeclinationParallelsResponse.fromJson(
@@ -22687,7 +22841,7 @@ extension type GetMonthlyDeclinationParallelsResponseEventsItem.fromJson(
   /// Time the contact is closest to exact, in the requested timezone (HH:MM).
   String get time => read(json, 'time', asString);
 
-  /// Combined timestamp of closest approach, in the requested timezone.
+  /// Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
   String get datetime => read(json, 'datetime', asString);
 
   /// Distance from exact in degrees at the reported instant. Effectively zero for a contact that perfects inside the month, and larger only where the pair turns before reaching exact.
@@ -22702,6 +22856,10 @@ extension type GetMonthlyDeclinationParallelsResponseEventsItem.fromJson(
 
 extension type GetMonthlyEphemerisResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetMonthlyEphemerisResponseFrame get frame =>
+      read(json, 'frame', model(GetMonthlyEphemerisResponseFrame.fromJson));
+
   /// Year of the ephemeris. Echoes the year that was requested, or the current UTC year when it was omitted.
   num get year => read(json, 'year', asNum);
 
@@ -22723,7 +22881,7 @@ extension type GetMonthlyEphemerisResponseDaysItem.fromJson(
   /// Date in YYYY-MM-DD format.
   String get date => read(json, 'date', asString);
 
-  /// Sidereal positions of all 9 Vedic planets on this date at noon UTC.
+  /// Positions of all 9 Vedic planets on this date at noon UTC, in the frame reported by `frame`.
   List<GetMonthlyEphemerisResponseDaysItemPositionsItem> get positions => read(
     json,
     'positions',
@@ -22738,10 +22896,10 @@ extension type GetMonthlyEphemerisResponseDaysItemPositionsItem.fromJson(
   /// Planet name, one of the Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
   String get planet => read(json, 'planet', asString);
 
-  /// Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu are rendered as the lunar nodes they are, so Spanish returns Nodo Norte and Nodo Sur while Hindi returns their Sanskrit names.
+  /// Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu keep their Jyotish names, written in the script of the language, so Spanish returns Rahu and Ketu while Hindi returns राहु and केतु.
   String? get planetLocalized => readOrNull(json, 'planetLocalized', asString);
 
-  /// Sidereal ecliptic longitude in degrees (0-360) using Lahiri ayanamsa.
+  /// Ecliptic longitude in degrees (0-360), in the frame reported by `frame`: Lahiri sidereal by default, tropical when coordinateSystem is tropical.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign (rashi) the planet occupies on this date. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use signLocalized for anything a reader sees.
@@ -22755,6 +22913,18 @@ extension type GetMonthlyEphemerisResponseDaysItemPositionsItem.fromJson(
 
   /// Whether the planet is in retrograde motion (vakri) on this date.
   bool get isRetrograde => read(json, 'isRetrograde', asBool);
+}
+
+/// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetMonthlyEphemerisResponseFrame.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at noon UTC on the first day of the month; each day subtracts Lahiri read at its own noon, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 extension type GetMonthlyFlyingStarsResponse.fromJson(Map<String, Object?> json)
@@ -23053,6 +23223,10 @@ extension type GetMonthlyParallelsResponseEventsItem.fromJson(
 
 extension type GetMonthlyTransitsResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetMonthlyTransitsResponseFrame get frame =>
+      read(json, 'frame', model(GetMonthlyTransitsResponseFrame.fromJson));
+
   /// Year of the monthly transit analysis. Echoes the year that was requested, or the current UTC year when it was omitted.
   num get year => read(json, 'year', asNum);
 
@@ -23078,6 +23252,18 @@ extension type GetMonthlyTransitsResponse.fromJson(Map<String, Object?> json)
   );
 }
 
+/// The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetMonthlyTransitsResponseFrame.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC), the instant of startingPositions; each sign change is found in Lahiri read at its own instant. Subtract it back to recover the tropical positions.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 extension type GetMonthlyTransitsResponseStartingPositionsItem.fromJson(
   Map<String, Object?> json
 )
@@ -23094,7 +23280,10 @@ extension type GetMonthlyTransitsResponseStartingPositionsItem.fromJson(
   /// Zodiac sign name in the requested language, for display. Present only when lang is set to a language other than English.
   String? get signLocalized => readOrNull(json, 'signLocalized', asString);
 
-  /// Sidereal longitude at the start of the month.
+  /// Degree within the zodiac sign at the start of the month (0-29.999).
+  num get degree => read(json, 'degree', asNum);
+
+  /// Longitude at the start of the month in degrees (0-360), in the frame reported by `frame`.
   num get longitude => read(json, 'longitude', asNum);
 }
 
@@ -23191,7 +23380,7 @@ extension type GetMonthlyTropicalAspectsResponseEventsItem.fromJson(
   /// Time the aspect is closest to exact, in the requested timezone (HH:MM).
   String get time => read(json, 'time', asString);
 
-  /// Combined timestamp of closest approach, in the requested timezone.
+  /// Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
   String get datetime => read(json, 'datetime', asString);
 
   /// Distance from exact in degrees at the reported instant. Effectively zero for an aspect that perfects inside the month, and larger only where the pair turns before reaching exact.
@@ -23229,7 +23418,7 @@ extension type GetMonthlyTropicalEphemerisResponseDaysItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Date in YYYY-MM-DD format.
+  /// UTC calendar date (YYYY-MM-DD). Positions are read at 12:00 UTC on it.
   String get date => read(json, 'date', asString);
 
   /// Tropical positions of all 14 Western bodies on this date at noon UTC.
@@ -23319,6 +23508,9 @@ extension type GetMonthlyTropicalTransitsResponseStartingPositionsItem.fromJson(
   /// Sign in the requested language.
   String? get signLocalized => readOrNull(json, 'signLocalized', asString);
 
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
+
   /// Tropical ecliptic longitude in degrees at 00:00 UTC on the first of the month.
   num get longitude => read(json, 'longitude', asNum);
 }
@@ -23352,7 +23544,7 @@ extension type GetMonthlyTropicalTransitsResponseTransitEventsItem.fromJson(
   /// Time of the ingress in the requested timezone (HH:MM).
   String get time => read(json, 'time', asString);
 
-  /// Combined ingress timestamp in the requested timezone.
+  /// Combined ingress timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
   String get datetime => read(json, 'datetime', asString);
 
   /// Whether the body was retrograde at the moment it crossed. A retrograde ingress is the body re-entering a sign it already left, which is why the same body can appear more than once in a month.
@@ -23445,7 +23637,7 @@ extension type GetMoonCalendarResponseCalendarItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Calendar date (YYYY-MM-DD).
+  /// UTC calendar date (YYYY-MM-DD). A New, First Quarter, Full or Last Quarter Moon is named on the UTC day holding its exact instant.
   String get date => read(json, 'date', asString);
 
   /// Lunar phase name for this date, canonical English in every language. A quarter day carries New Moon, First Quarter Moon, Full Moon or Last Quarter Moon; other days Waxing Crescent Moon, Waxing Gibbous Moon, Waning Gibbous Moon or Waning Crescent Moon.
@@ -23658,7 +23850,7 @@ extension type GetPlanetaryNodePassagesResponseEventsItem.fromJson(
   /// Time of the crossing in the requested timezone (HH:MM).
   String get time => read(json, 'time', asString);
 
-  /// Combined crossing timestamp in the requested timezone.
+  /// Combined crossing timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
   String get datetime => read(json, 'datetime', asString);
 
   /// Tropical ecliptic longitude of the body at the crossing, in degrees. This is the only value in the response that depends on the zodiac frame.
@@ -23666,6 +23858,9 @@ extension type GetPlanetaryNodePassagesResponseEventsItem.fromJson(
 
   /// Tropical sign the body occupies at the crossing. Canonical English.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Sign in the requested language. Present only when lang is supplied.
   String? get signLocalized => readOrNull(json, 'signLocalized', asString);
@@ -23775,6 +23970,10 @@ extension type GetPranaDashasResponse.fromJson(Map<String, Object?> json)
   /// Ayanamsa system used, echoing the request field. One of "lahiri", "kp-newcomb", "kp-old" or "custom". Echoed so a client can confirm which frame produced these dates without re-deriving it. When it reads "custom" the ayanamsa field above carries the exact value you supplied.
   String get ayanamsaType => read(json, 'ayanamsaType', asString);
 
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetPranaDashasResponseFrame get frame =>
+      read(json, 'frame', model(GetPranaDashasResponseFrame.fromJson));
+
   /// Full details of the parent Sookshma dasha including start/end dates and duration.
   GetPranaDashasResponseSookshmaPeriod get sookshmaPeriod => read(
     json,
@@ -23788,6 +23987,16 @@ extension type GetPranaDashasResponse.fromJson(Map<String, Object?> json)
     'pranaDashas',
     listOf(model(GetPranaDashasResponsePranaDashasItem.fromJson)),
   );
+}
+
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetPranaDashasResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 /// Prana dasha (praana antardasha), the fifth and finest level of the Vimshottari dasha hierarchy. Each Sookshma dasha divides into 9 Prana periods, running from about 20 minutes inside a Sun Mahadasha to about 4 days inside a Saturn one. This is the level that takes Vimshottari from day-level to hour-level timing, used for muhurta selection and pinpointing the trigger inside an already identified window.
@@ -23840,7 +24049,7 @@ extension type GetPranaDashasResponsePranaDashasItemSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -23956,7 +24165,7 @@ extension type GetPranaDashasResponseSookshmaPeriodSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -24049,6 +24258,10 @@ extension type GetPratyantardashasResponse.fromJson(Map<String, Object?> json)
   /// Ayanamsa system used, echoing the request field. One of "lahiri", "kp-newcomb", "kp-old" or "custom". Echoed so a client can confirm which frame produced these dates without re-deriving it. When it reads "custom" the ayanamsa field above carries the exact value you supplied.
   String get ayanamsaType => read(json, 'ayanamsaType', asString);
 
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetPratyantardashasResponseFrame get frame =>
+      read(json, 'frame', model(GetPratyantardashasResponseFrame.fromJson));
+
   /// Full details of the parent Antardasha including start/end dates and duration.
   GetPratyantardashasResponseAntardashaPeriod get antardashaPeriod => read(
     json,
@@ -24108,7 +24321,7 @@ extension type GetPratyantardashasResponseAntardashaPeriodSignificators.fromJson
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -24178,6 +24391,18 @@ extension type GetPratyantardashasResponseAntardashaPeriodSignificatorsStrength.
   String get label => read(json, 'label', asString);
 }
 
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetPratyantardashasResponseFrame.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 /// Pratyantardasha (sub-sub-period), the third level of the Vimshottari dasha hierarchy, Provides finer timing within each Antardasha for event prediction.
 extension type GetPratyantardashasResponsePratyantardashasItem.fromJson(
   Map<String, Object?> json
@@ -24224,7 +24449,7 @@ extension type GetPratyantardashasResponsePratyantardashasItemSignificators.from
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -25018,6 +25243,10 @@ extension type GetSookshmaDashasResponse.fromJson(Map<String, Object?> json)
   /// Ayanamsa system used, echoing the request field. One of "lahiri", "kp-newcomb", "kp-old" or "custom". Echoed so a client can confirm which frame produced these dates without re-deriving it. When it reads "custom" the ayanamsa field above carries the exact value you supplied.
   String get ayanamsaType => read(json, 'ayanamsaType', asString);
 
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetSookshmaDashasResponseFrame get frame =>
+      read(json, 'frame', model(GetSookshmaDashasResponseFrame.fromJson));
+
   /// Full details of the parent Pratyantardasha including start/end dates and duration.
   GetSookshmaDashasResponsePratyantardashaPeriod get pratyantardashaPeriod =>
       read(
@@ -25032,6 +25261,18 @@ extension type GetSookshmaDashasResponse.fromJson(Map<String, Object?> json)
     'sookshmaDashas',
     listOf(model(GetSookshmaDashasResponseSookshmaDashasItem.fromJson)),
   );
+}
+
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetSookshmaDashasResponseFrame.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 /// Full details of the parent Pratyantardasha including start/end dates and duration.
@@ -25078,7 +25319,7 @@ extension type GetSookshmaDashasResponsePratyantardashaPeriodSignificators.fromJ
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -25198,7 +25439,7 @@ extension type GetSookshmaDashasResponseSookshmaDashasItemSignificators.fromJson
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -25289,6 +25530,10 @@ extension type GetSubDashasResponse.fromJson(Map<String, Object?> json)
   /// Ayanamsa system used, echoing the request field. One of "lahiri", "kp-newcomb", "kp-old" or "custom". Echoed so a client can confirm which frame produced these dates without re-deriving it. When it reads "custom" the ayanamsa field above carries the exact value you supplied.
   String get ayanamsaType => read(json, 'ayanamsaType', asString);
 
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  GetSubDashasResponseFrame get frame =>
+      read(json, 'frame', model(GetSubDashasResponseFrame.fromJson));
+
   /// Full details of the parent Mahadasha including start/end dates and duration.
   GetSubDashasResponseMahadashaPeriod get mahadashaPeriod => read(
     json,
@@ -25345,7 +25590,7 @@ extension type GetSubDashasResponseAntardashasItemSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -25411,6 +25656,16 @@ extension type GetSubDashasResponseAntardashasItemSignificatorsStrength.fromJson
   String get label => read(json, 'label', asString);
 }
 
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type GetSubDashasResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 /// Full details of the parent Mahadasha including start/end dates and duration.
 extension type GetSubDashasResponseMahadashaPeriod.fromJson(
   Map<String, Object?> json
@@ -25449,7 +25704,7 @@ extension type GetSubDashasResponseMahadashaPeriodSignificators.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+  /// House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
   int get house => read(json, 'house', asInt);
 
   /// Lord of the nakshatra this planet sits in, one of the 9 grahas. In KP the star lord outranks the planet itself: a period lord mainly delivers the houses its star lord occupies and owns, which is why those appear at L1 and L3 rather than the planet own house.
@@ -25724,7 +25979,7 @@ extension type GetUpcomingMoonPhasesResponsePhasesItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Date of this moon phase transition (YYYY-MM-DD).
+  /// UTC calendar date of this moon phase transition (YYYY-MM-DD), the day holding its exact instant.
   String get date => read(json, 'date', asString);
 
   /// Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
@@ -26155,6 +26410,9 @@ extension type GetVedicDailyReadingResponseGrahasItem.fromJson(
 
   /// Rashi this graha is transiting on the day being read. Always English.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Sidereal longitude of the transiting graha in degrees, 0 to 360, Lahiri frame.
   num get longitude => read(json, 'longitude', asNum);
@@ -27699,6 +27957,10 @@ extension type KPChartResponse.fromJson(Map<String, Object?> json)
   KPChartResponseMeta get meta =>
       read(json, 'meta', model(KPChartResponseMeta.fromJson));
 
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  KPChartResponseFrame get frame =>
+      read(json, 'frame', model(KPChartResponseFrame.fromJson));
+
   /// Ascendant (Lagna) details with full KP stellar hierarchy.
   KPChartResponseAscendant get ascendant =>
       read(json, 'ascendant', model(KPChartResponseAscendant.fromJson));
@@ -27730,11 +27992,14 @@ extension type KPChartResponse.fromJson(Map<String, Object?> json)
 /// Ascendant (Lagna) details with full KP stellar hierarchy.
 extension type KPChartResponseAscendant.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Sidereal longitude of Ascendant (Lagna) in degrees.
+  /// Sidereal longitude of Ascendant (Lagna) in degrees (0-360), in the ayanamsa reported by frame.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign of the Ascendant.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Ruling planet of the Ascendant sign (the rashi lord). In KP this is the weakest of the four lords, ranked below the star lord and sub lord, but it still sets the broad temperament of the Lagna.
   String get signLord => read(json, 'signLord', asString);
@@ -27748,7 +28013,7 @@ extension type KPChartResponseAscendant.fromJson(Map<String, Object?> json)
   /// Nakshatra pada (1-4) of the Ascendant.
   num get pada => read(json, 'pada', asNum);
 
-  /// KP star lord of the Ascendant position.
+  /// KP star lord of the Ascendant position, the KP name for the nakshatra lord: always the same value as nakshatraLord.
   String get starLord => read(json, 'starLord', asString);
 
   /// KP sub lord of the Ascendant. crucial for KP predictions. The Ascendant sub lord determines overall life promise.
@@ -27766,11 +28031,14 @@ extension type KPChartResponseCuspsItem.fromJson(Map<String, Object?> json)
   /// House number (1-12).
   num get house => read(json, 'house', asNum);
 
-  /// Placidus cusp longitude in sidereal degrees.
+  /// Placidus cusp longitude in sidereal degrees (0-360), in the ayanamsa reported by frame.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign at the cusp.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Lord of the zodiac sign at the cusp (house owner).
   String get signLord => read(json, 'signLord', asString);
@@ -27784,7 +28052,7 @@ extension type KPChartResponseCuspsItem.fromJson(Map<String, Object?> json)
   /// Nakshatra pada (1-4) at the cusp.
   num get pada => read(json, 'pada', asNum);
 
-  /// KP star lord of the cusp.
+  /// KP star lord of the cusp, the KP name for the nakshatra lord: always the same value as nakshatraLord.
   String get starLord => read(json, 'starLord', asString);
 
   /// KP sub lord of the cusp. the deciding factor for house-level predictions in KP astrology.
@@ -27795,6 +28063,16 @@ extension type KPChartResponseCuspsItem.fromJson(Map<String, Object?> json)
 
   /// KP number (1-249) for the cusp degree.
   num get kpNumber => read(json, 'kpNumber', asNum);
+}
+
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type KPChartResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 /// Chart metadata including birth data, ayanamsa, and house system.
@@ -27815,7 +28093,7 @@ extension type KPChartResponseMeta.fromJson(Map<String, Object?> json)
   /// Timezone offset from UTC in decimal hours used for time conversion.
   num get timezone => read(json, 'timezone', asNum);
 
-  /// KP Newcomb ayanamsa value in degrees. Precession correction applied to convert tropical to sidereal positions.
+  /// Degrees of the requested ayanamsa (named in ayanamsaType) subtracted from every tropical longitude to give the sidereal positions in this chart. The same value as frame.ayanamsaDegrees.
   num get ayanamsa => read(json, 'ayanamsa', asNum);
 
   /// Ayanamsa system used, echoing the ayanamsa field of the request: "kp-newcomb", "kp-old", "lahiri", "raman" or "custom".
@@ -27840,11 +28118,14 @@ extension type KPChartResponseNodes.fromJson(Map<String, Object?> json)
 /// Ketu (South Lunar Node), shadow planet, spiritual karmic indicator.
 extension type KPChartResponseNodesKetu.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Sidereal longitude of Ketu (South Node). Always 180 degrees from Rahu.
+  /// Sidereal longitude of Ketu (South Node) in degrees (0-360), in the ayanamsa reported by frame. Always 180 degrees from Rahu.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign Ketu occupies.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Rashi lord of the sign Ketu occupies. Ketu has no sign of its own and acts as agent of this lord.
   String get signLord => read(json, 'signLord', asString);
@@ -27874,11 +28155,14 @@ extension type KPChartResponseNodesKetu.fromJson(Map<String, Object?> json)
 /// Rahu (North Lunar Node), shadow planet, always retrograde, acts as agent of its sign lord and star lord.
 extension type KPChartResponseNodesRahu.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Sidereal longitude of Rahu (North Node).
+  /// Sidereal longitude of Rahu (North Node) in degrees (0-360), in the ayanamsa reported by frame.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign Rahu occupies.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Rashi lord of the sign Rahu occupies. Rahu has no sign of its own and acts as agent of this lord.
   String get signLord => read(json, 'signLord', asString);
@@ -27910,11 +28194,14 @@ extension type KPChartResponsePlanetsItem.fromJson(Map<String, Object?> json)
   /// Planet name (Sun through Saturn, 7 visible planets).
   String get planet => read(json, 'planet', asString);
 
-  /// Sidereal longitude in degrees (KP ayanamsa corrected).
+  /// Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign the planet occupies.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Rashi lord (sign ruler). First level of the KP significator hierarchy. Its house ownership determines L4 significations.
   String get signLord => read(json, 'signLord', asString);
@@ -27931,7 +28218,7 @@ extension type KPChartResponsePlanetsItem.fromJson(Map<String, Object?> json)
   /// Nakshatra pada (1-4).
   num get pada => read(json, 'pada', asNum);
 
-  /// KP star lord, determines primary house signification.
+  /// KP star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord. Determines primary house signification.
   String get starLord => read(json, 'starLord', asString);
 
   /// KP sub lord, the decisive factor. Planet gives results of the houses signified by its sub lord.
@@ -28038,8 +28325,12 @@ extension type KPChartResponseSignificatorsPlanetWiseItemSignifiesItem.fromJson(
 
 extension type KPCuspsResponse.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Applied ayanamsa value in degrees
+  /// Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.
   num get ayanamsa => read(json, 'ayanamsa', asNum);
+
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  KPCuspsResponseFrame get frame =>
+      read(json, 'frame', model(KPCuspsResponseFrame.fromJson));
 
   /// House system used for calculations
   String get houseSystem => read(json, 'houseSystem', asString);
@@ -28061,11 +28352,14 @@ extension type KPCuspsResponseCuspsItem.fromJson(Map<String, Object?> json)
   /// House number (1-12)
   num get house => read(json, 'house', asNum);
 
-  /// Cusp longitude in degrees (0-360)
+  /// Sidereal cusp longitude in degrees (0-360), in the ayanamsa reported by frame.
   num get longitude => read(json, 'longitude', asNum);
 
-  /// Zodiac sign of the cusp
+  /// Zodiac sign of the cusp, read from longitude.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Rashi lord (sign ruler) of this cusp. In KP, the cusp sign lord is a significator for this house.
   String get signLord => read(json, 'signLord', asString);
@@ -28079,7 +28373,7 @@ extension type KPCuspsResponseCuspsItem.fromJson(Map<String, Object?> json)
   /// Nakshatra pada/quarter (1-4)
   num get pada => read(json, 'pada', asNum);
 
-  /// Star-lord (nakshatra lord)
+  /// Star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord.
   String get starLord => read(json, 'starLord', asString);
 
   /// Sub-lord based on KP 249-level subdivision
@@ -28090,6 +28384,16 @@ extension type KPCuspsResponseCuspsItem.fromJson(Map<String, Object?> json)
 
   /// KP horary number (1-249)
   num get kpNumber => read(json, 'kpNumber', asNum);
+}
+
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type KPCuspsResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 /// Layer weights in percent, all four required, summing to 100. Defaults to the convention, cusps 30, dasha 40, rulingPlanets 15, moonWindows 15. Seventy percent of the default sits on the cusps and the outer dasha levels, which hold for months, so a chart reads inside a narrow band all month and the bands separate charts more than days. Move weight onto rulingPlanets and moonWindows for a reading that turns with the day.
@@ -28120,8 +28424,12 @@ extension type KPDailyFinanceResponse.fromJson(Map<String, Object?> json)
   /// Ayanamsa system for sidereal conversion. "kp-newcomb" uses the KP-Newcomb dynamic formula, the most common choice for KP astrology. "kp-old" uses the Krishnamurti original table from KP Reader-1 with constant precession rate. "lahiri" uses Lahiri/Chitrapaksha ayanamsa, matching most traditional Vedic software. "raman" uses the B.V. Raman ayanamsa from Hindu Predictive Astrology, a recognised traditional school that sits about 1.45 degrees below Lahiri. Defaults to "kp-newcomb".
   String? get ayanamsa => readOrNull(json, 'ayanamsa', asString);
 
-  /// Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike.
+  /// Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike. The same value as frame.ayanamsaDegrees.
   num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  KPDailyFinanceResponseFrame get frame =>
+      read(json, 'frame', model(KPDailyFinanceResponseFrame.fromJson));
 
   /// `houses`
   KPDailyFinanceResponseHouses get houses =>
@@ -28184,6 +28492,16 @@ extension type KPDailyFinanceResponseBestWindow.fromJson(
 
   /// The verdict score of the window.
   num get score => read(json, 'score', asNum);
+}
+
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type KPDailyFinanceResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
 }
 
 extension type KPDailyFinanceResponseHouses.fromJson(Map<String, Object?> json)
@@ -28498,8 +28816,12 @@ extension type KPHoraryResponse.fromJson(Map<String, Object?> json)
   /// Sidereal frame used, echoed back.
   String get ayanamsaType => read(json, 'ayanamsaType', asString);
 
-  /// Degrees subtracted from every tropical longitude to produce this chart. Compare it against your reference software before treating a placement difference as a disagreement.
+  /// Degrees subtracted from every tropical longitude to produce this chart, the same value as frame.ayanamsaDegrees. Compare it against your reference software before treating a placement difference as a disagreement.
   num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  KPHoraryResponseFrame get frame =>
+      read(json, 'frame', model(KPHoraryResponseFrame.fromJson));
 
   /// The Ascendant the horary number produced. This is the ONLY part of the chart that comes from the number; everything else comes from the sky at the moment of the question.
   KPHoraryResponseAscendant get ascendant =>
@@ -28541,10 +28863,10 @@ extension type KPHoraryResponse.fromJson(Map<String, Object?> json)
 /// The Ascendant the horary number produced. This is the ONLY part of the chart that comes from the number; everything else comes from the sky at the moment of the question.
 extension type KPHoraryResponseAscendant.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Sidereal longitude of the horary Ascendant, taken as the MIDPOINT of the sub division the number names.
+  /// Sidereal longitude of the horary Ascendant in the ayanamsa reported by frame, taken as the MIDPOINT of the sub division the number names.
   num get longitude => read(json, 'longitude', asNum);
 
-  /// Degrees into the sign, 0 to 30, which is what a chart displays.
+  /// Degree within the zodiac sign (0-29.999).
   num get degreeInSign => read(json, 'degreeInSign', asNum);
 
   /// Zodiac sign (rashi) of this point.
@@ -28575,8 +28897,11 @@ extension type KPHoraryResponseCuspsItem.fromJson(Map<String, Object?> json)
   /// House (bhava) number 1 to 12.
   int get house => read(json, 'house', asInt);
 
-  /// Sidereal longitude of the cusp.
+  /// Sidereal longitude of the cusp, in the ayanamsa reported by frame.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Zodiac sign (rashi) of this point.
   String get sign => read(json, 'sign', asString);
@@ -28594,14 +28919,27 @@ extension type KPHoraryResponseCuspsItem.fromJson(Map<String, Object?> json)
   int get kpNumber => read(json, 'kpNumber', asInt);
 }
 
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type KPHoraryResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 /// One graha at the moment of the question, with its full KP hierarchy.
 extension type KPHoraryResponsePlanetsItem.fromJson(Map<String, Object?> json)
     implements Object {
   /// Graha name.
   String get planet => read(json, 'planet', asString);
 
-  /// Sidereal longitude at the moment of the question.
+  /// Sidereal longitude at the moment of the question, in the ayanamsa reported by frame.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Placidus house the graha occupies in this horary chart, counted against the cusps above rather than by whole sign.
   int get house => read(json, 'house', asInt);
@@ -28752,10 +29090,10 @@ extension type KPHoraryResponseSignificatorsPlanetWiseItemSignifiesItem.fromJson
 
 extension type KPPlanetsIntervalResponse.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Start of the KP ephemeris interval range (ISO 8601).
+  /// Start of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
   String get startDatetime => read(json, 'startDatetime', asString);
 
-  /// End of the KP ephemeris interval range (ISO 8601).
+  /// End of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
   String get endDatetime => read(json, 'endDatetime', asString);
 
   /// Time gap between consecutive planetary snapshots in minutes. Determines the granularity of the KP transit table.
@@ -28764,11 +29102,15 @@ extension type KPPlanetsIntervalResponse.fromJson(Map<String, Object?> json)
   /// Total number of time points calculated (inclusive of both start and end).
   num get totalIntervals => read(json, 'totalIntervals', asNum);
 
-  /// Ayanamsa system used for this calculation. "kp-newcomb" = KP-Newcomb (dynamic), "kp-old" = Krishnamurti original (constant rate), "lahiri" = Lahiri/Chitrapaksha.
+  /// Ayanamsa system used for this calculation, echoing the ayanamsa request field: "kp-newcomb", "kp-old", "lahiri" or "raman". The same value as frame.ayanamsa.
   String get ayanamsa => read(json, 'ayanamsa', asString);
 
-  /// Ayanamsa value in degrees used for sidereal conversion. Verify this against your reference source to confirm correct ayanamsa is applied.
+  /// Ayanamsa value in degrees at startDatetime, the same value as frame.ayanamsaDegrees. Verify this against your reference source to confirm correct ayanamsa is applied.
   num get ayanamsaValue => read(json, 'ayanamsaValue', asNum);
+
+  /// The sidereal frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. ayanamsaDegrees is read at startDatetime; each interval resolves the same named frame at its own instant, which moves by about 50 arcseconds a year.
+  KPPlanetsIntervalResponseFrame get frame =>
+      read(json, 'frame', model(KPPlanetsIntervalResponseFrame.fromJson));
 
   /// Array of planetary snapshots at each time interval
   List<KPPlanetsIntervalResponseIntervalsItem> get intervals => read(
@@ -28778,17 +29120,29 @@ extension type KPPlanetsIntervalResponse.fromJson(Map<String, Object?> json)
   );
 }
 
+/// The sidereal frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. ayanamsaDegrees is read at startDatetime; each interval resolves the same named frame at its own instant, which moves by about 50 arcseconds a year.
+extension type KPPlanetsIntervalResponseFrame.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 extension type KPPlanetsIntervalResponseIntervalsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Date for this data point (YYYY-MM-DD). Adjusted to requested timezone.
+  /// Date for this data point (YYYY-MM-DD), local time in the request timezone.
   String get date => read(json, 'date', asString);
 
-  /// Time for this data point (HH:MM). Adjusted to requested timezone.
+  /// Time for this data point (HH:MM, 24-hour), local time in the request timezone.
   String get time => read(json, 'time', asString);
 
-  /// Full datetime for this data point. Adjusted to requested timezone.
+  /// Full datetime for this data point (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone.
   String get datetime => read(json, 'datetime', asString);
 
   /// Planet positions keyed by planet name (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu)
@@ -28807,7 +29161,7 @@ extension type KPPlanetsIntervalResponseIntervalsItemPlanetsValue.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Sidereal longitude in degrees (0-360) using KP ayanamsa. The primary coordinate for all KP sublord lookups.
+  /// Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame. The primary coordinate for all KP sublord lookups.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Degree within the current rashi (0-30). Useful for gauging how far into a sign the planet has progressed.
@@ -28840,8 +29194,12 @@ extension type KPPlanetsIntervalResponseIntervalsItemPlanetsValue.fromJson(
 
 extension type KPPlanetsResponse.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Applied ayanamsa value in degrees
+  /// Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.
   num get ayanamsa => read(json, 'ayanamsa', asNum);
+
+  /// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+  KPPlanetsResponseFrame get frame =>
+      read(json, 'frame', model(KPPlanetsResponseFrame.fromJson));
 
   /// `planets`
   List<KPPlanetsResponsePlanetsItem> get planets => read(
@@ -28851,16 +29209,29 @@ extension type KPPlanetsResponse.fromJson(Map<String, Object?> json)
   );
 }
 
+/// The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+extension type KPPlanetsResponseFrame.fromJson(Map<String, Object?> json)
+    implements Object {
+  /// Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+  String get ayanamsa => read(json, 'ayanamsa', asString);
+
+  /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+  num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
 extension type KPPlanetsResponsePlanetsItem.fromJson(Map<String, Object?> json)
     implements Object {
   /// Vedic graha name (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu).
   String get planet => read(json, 'planet', asString);
 
-  /// KP sidereal longitude in degrees (0-360). Used to determine Placidus house placement and KP subdivision (sign, star, sub).
+  /// Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame. Sets the KP subdivision (sign, star, sub) of the planet.
   num get longitude => read(json, 'longitude', asNum);
 
-  /// Zodiac sign (rashi) this planet occupies in the sidereal zodiac.
+  /// Zodiac sign (rashi) this planet occupies in the sidereal zodiac, read from longitude.
   String get sign => read(json, 'sign', asString);
+
+  /// Degree within the zodiac sign (0-29.999).
+  num get degree => read(json, 'degree', asNum);
 
   /// Rashi lord (sign ruler). First level of the KP significator hierarchy. Its house ownership determines L4 significations.
   String get signLord => read(json, 'signLord', asString);
@@ -28877,7 +29248,7 @@ extension type KPPlanetsResponsePlanetsItem.fromJson(Map<String, Object?> json)
   /// Nakshatra pada/quarter (1-4)
   num get pada => read(json, 'pada', asNum);
 
-  /// Star-lord (same as nakshatra lord in KP system)
+  /// Star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord.
   String get starLord => read(json, 'starLord', asString);
 
   /// Sub-lord based on 249-level KP subdivision
@@ -28919,16 +29290,16 @@ extension type KPRasiChangesResponseChangesItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Date of the rasi ingress event (YYYY-MM-DD). Adjusted to requested timezone for local panchang use.
+  /// Date of the rasi ingress event (YYYY-MM-DD), local time in the request timezone (UTC when timezone is omitted).
   String get date => read(json, 'date', asString);
 
-  /// Ingress time (HH:MM, 24-hour): the instant is found to the second and shown rounded to the nearest minute. Adjusted to requested timezone.
+  /// Ingress time (HH:MM, 24-hour), local time in the request timezone (UTC when timezone is omitted): the instant is found to the second and shown rounded to the nearest minute.
   String get time => read(json, 'time', asString);
 
-  /// Full rasi parivartan datetime. Adjusted to requested timezone for transit calendar integration.
+  /// Full rasi parivartan datetime (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone (UTC when timezone is omitted).
   String get datetime => read(json, 'datetime', asString);
 
-  /// Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs using KP ayanamsa.
+  /// Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs in the requested ayanamsa.
   String get fromSign => read(json, 'fromSign', asString);
 
   /// Rashi lord (planetary ruler) of the departing sign. Determines the Vimshottari dasha connection.
@@ -28945,10 +29316,10 @@ extension type KPRulingPlanetsIntervalResponse.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Start of the KP ruling planets interval range (ISO 8601).
+  /// Start of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
   String get startDatetime => read(json, 'startDatetime', asString);
 
-  /// End of the KP ruling planets interval range (ISO 8601).
+  /// End of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
   String get endDatetime => read(json, 'endDatetime', asString);
 
   /// Time gap between consecutive ruling planet calculations in minutes.
@@ -28983,13 +29354,13 @@ extension type KPRulingPlanetsIntervalResponseIntervalsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// UTC date for this interval (YYYY-MM-DD).
+  /// Date for this interval (YYYY-MM-DD), local time in the request timezone.
   String get date => read(json, 'date', asString);
 
-  /// UTC time for this interval (HH:MM, 24-hour).
+  /// Time for this interval (HH:MM, 24-hour), local time in the request timezone.
   String get time => read(json, 'time', asString);
 
-  /// Full ISO 8601 timestamp for this interval.
+  /// Full datetime for this interval (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone.
   String get datetime => read(json, 'datetime', asString);
 
   /// Ruling planet of the weekday based on Hindu sunrise Vara. Changes at local sunrise, not midnight.
@@ -29178,7 +29549,7 @@ extension type KPRulingPlanetsIntervalResponseLocation.fromJson(
 
 extension type KPRulingPlanetsResponse.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Calculation datetime (ISO 8601)
+  /// The instant the ruling planets were read, in UTC (ISO 8601 with a Z suffix). The request datetime is local time in the request timezone, so 10:30 sent with timezone 5.5 comes back as 05:00Z; with datetime omitted it is the moment of computation.
   String get datetime => read(json, 'datetime', asString);
 
   /// Observer location coordinates
@@ -29251,7 +29622,7 @@ extension type KPRulingPlanetsResponseSignificatorsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Planet abbreviation.
+  /// Ruling planet name.
   String get planet => read(json, 'planet', asString);
 
   /// Houses this planet signifies, ordered by KP 4-level strength: L1 (planet in star of occupant, strongest), L2 (planet occupies), L3 (planet in star of owner), L4 (planet owns). First element is the strongest signification, not the occupied house.
@@ -29284,13 +29655,13 @@ extension type KPSublordChangesResponseChangesItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Date of the sublord boundary crossing (YYYY-MM-DD). Adjusted to requested timezone.
+  /// Date of the sublord boundary crossing (YYYY-MM-DD), local time in the request timezone (UTC when timezone is omitted).
   String get date => read(json, 'date', asString);
 
-  /// Sublord transition time (HH:MM, 24-hour): the instant is found to the second and shown rounded to the nearest minute. Adjusted to requested timezone.
+  /// Sublord transition time (HH:MM, 24-hour), local time in the request timezone (UTC when timezone is omitted): the instant is found to the second and shown rounded to the nearest minute.
   String get time => read(json, 'time', asString);
 
-  /// Full datetime of the KP sublord change. Adjusted to requested timezone for prashna kundali timing.
+  /// Full datetime of the KP sublord change (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone (UTC when timezone is omitted).
   String get datetime => read(json, 'datetime', asString);
 
   /// Previous KP number (1-249) in the Vimshottari-based zodiac subdivision the planet occupied.
@@ -32681,8 +33052,11 @@ extension type NavamsaResponseChartAriesSignsItem.fromJson(
   /// Planet (graha) placed in this navamsa sign.
   String get graha => read(json, 'graha', asString);
 
-  /// Original sidereal longitude in degrees (0-360), same as the D1 birth chart. Preserved for cross-chart reference.
+  /// D1 sidereal longitude in degrees (0-360), carried over from the birth chart for cross-chart reference.
   num get longitude => read(json, 'longitude', asNum);
+
+  /// Degrees advanced into this Navamsa sign, 0 to 30. The figure a D9 chart displays beside the sign.
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
 
   /// Nakshatra (lunar mansion) data for this planet, carried over from the D1 chart.
   NavamsaResponseChartAriesSignsItemNakshatra get nakshatra => read(
@@ -32716,7 +33090,7 @@ extension type NavamsaResponseChartAriesSignsItemNakshatra.fromJson(
   String get lord => read(json, 'lord', asString);
 }
 
-/// One graha as the D9 chart places it: its Navamsa rashi and house, with the D1 longitude and nakshatra carried over so the two charts can be read side by side.
+/// One graha as the D9 chart places it: its Navamsa rashi, degree and house, with the D1 longitude and nakshatra carried over so the two charts can be read side by side.
 extension type NavamsaResponseChartMetaValue.fromJson(Map<String, Object?> json)
     implements Object {
   /// Planet (graha) name. One of 9 Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) or Lagna (Ascendant). In Navamsa, Venus and Jupiter placements are especially significant for marriage and spiritual growth.
@@ -32725,7 +33099,10 @@ extension type NavamsaResponseChartMetaValue.fromJson(Map<String, Object?> json)
   /// Zodiac sign (rashi) the planet occupies in the Navamsa (D9) chart. D9 sign placement reveals the deeper quality of a planet and is critical for spouse characteristics and marriage timing.
   String get rashi => read(json, 'rashi', asString);
 
-  /// Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Same as D1 birth chart longitude, preserved for cross-chart reference and aspect analysis.
+  /// Degrees advanced into the Navamsa sign, 0 to 30. This is the figure a D9 chart displays beside the sign: the D1 degree within its rashi multiplied by nine.
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
+
+  /// D1 sidereal longitude in degrees (0-360), in the frame reported by `frame`. Carried over from the birth chart for cross-chart reference; it is not a position in the D9 sign, which is `degreeInRashi`.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Nakshatra (lunar mansion) data for this planet. Nakshatras are the 27-fold division of the zodiac central to Vedic timing and compatibility systems.
@@ -33627,7 +34004,7 @@ extension type SearchDreamSymbolsResponse.fromJson(Map<String, Object?> json)
   /// Number of symbols skipped. Use with limit for pagination.
   num get offset => read(json, 'offset', asNum);
 
-  /// Dream symbols for the current page, in alphabetical order by name. With q, symbols whose name starts with the query come first, then names containing it, then symbols whose meaning mentions it, each group alphabetical. Use /symbols/{id} to get full interpretation.
+  /// Dream symbols for the current page, in alphabetical order by name. With q, the best matches come first: a name equal to the query, then names starting with it, then names containing its words, then symbols whose meaning mentions them, ties alphabetical. Typos and run-together words are forgiven. Use /symbols/{id} to get full interpretation.
   List<BasicDreamSymbol> get symbols =>
       read(json, 'symbols', listOf(model(BasicDreamSymbol.fromJson)));
 }
@@ -34039,10 +34416,10 @@ extension type TransitsRequestNatalChart.fromJson(Map<String, Object?> json)
 
 extension type TransitsResponse.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Date of the transit calculation (YYYY-MM-DD).
+  /// Date of the transit calculation, on the clock of the request timezone (YYYY-MM-DD).
   String get transitDate => read(json, 'transitDate', asString);
 
-  /// Time of the transit calculation (HH:MM:SS, 24-hour).
+  /// Time of the transit calculation, on the clock of the request timezone (HH:MM:SS, 24-hour).
   String get transitTime => read(json, 'transitTime', asString);
 
   /// Timezone offset from UTC in hours used for this calculation.
@@ -34287,13 +34664,16 @@ extension type UpagrahaResponseSunBasedItem.fromJson(Map<String, Object?> json)
   /// Upagraha name. Time-based: Gulika, Mandi, Kala, Mrityu, Ardhaprahara, Yamaghantaka. Sun-based: Dhuma, Vyatipata, Parivesha, Indra Chapa, Upaketu.
   String get name => read(json, 'name', asString);
 
-  /// Sidereal longitude in degrees (0 to 360). Used for house placement and aspect analysis.
+  /// Sidereal longitude in degrees (0 to 360), in the frame reported by `frame`. Used for house placement and aspect analysis.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign (rashi) the upagraha occupies. One of 12 Vedic rashis from Aries to Pisces.
   String get rashi => read(json, 'rashi', asString);
 
-  /// Degree position within the occupied rashi (0 to 30).
+  /// Degree within the rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
+
+  /// Degree position within the occupied rashi (0 to 30). Same value as degreeInRashi.
   num get degreeInSign => read(json, 'degreeInSign', asNum);
 
   /// Nakshatra (lunar mansion) the upagraha occupies. One of 27 Vedic nakshatras.
@@ -34312,13 +34692,16 @@ extension type UpagrahaResponseTimeBasedItem.fromJson(Map<String, Object?> json)
   /// Upagraha name. Time-based: Gulika, Mandi, Kala, Mrityu, Ardhaprahara, Yamaghantaka. Sun-based: Dhuma, Vyatipata, Parivesha, Indra Chapa, Upaketu.
   String get name => read(json, 'name', asString);
 
-  /// Sidereal longitude in degrees (0 to 360). Used for house placement and aspect analysis.
+  /// Sidereal longitude in degrees (0 to 360), in the frame reported by `frame`. Used for house placement and aspect analysis.
   num get longitude => read(json, 'longitude', asNum);
 
   /// Zodiac sign (rashi) the upagraha occupies. One of 12 Vedic rashis from Aries to Pisces.
   String get rashi => read(json, 'rashi', asString);
 
-  /// Degree position within the occupied rashi (0 to 30).
+  /// Degree within the rashi (0-29.999).
+  num get degreeInRashi => read(json, 'degreeInRashi', asNum);
+
+  /// Degree position within the occupied rashi (0 to 30). Same value as degreeInRashi.
   num get degreeInSign => read(json, 'degreeInSign', asNum);
 
   /// Nakshatra (lunar mansion) the upagraha occupies. One of 27 Vedic nakshatras.

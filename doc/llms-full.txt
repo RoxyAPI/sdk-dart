@@ -218,31 +218,31 @@ final result = await roxy.vedicAstrology.getPlanetPositions(date: '1990-07-04', 
 
 // Monthly Ephemeris - Daily sidereal planetary positions for a month
 final result = await roxy.vedicAstrology.getMonthlyEphemeris(year: 2026, month: 2, coordinateSystem: CoordinateSystem.sidereal);
-// Returns GetMonthlyEphemerisResponse: year num, month num, days List<GetMonthlyEphemerisResponseDaysItem>
+// Returns GetMonthlyEphemerisResponse: frame GetMonthlyEphemerisResponseFrame, year num, month num, days List<GetMonthlyEphemerisResponseDaysItem>
 
 // Get current Mahadasha, Antardasha, Pratyantardasha, Sookshma, Prana - Dasha Calculator API
 final result = await roxy.vedicAstrology.getCurrentDasha(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, datetime: '2026-08-23T13:47:46Z', focus: Focus.general);
-// Returns GetCurrentDashaResponse: houseThemes Map<String, List<String>>?, focus String?, moonNakshatra int, nakshatraName String, nakshatraLord String, moonLongitude num, ayanamsa num, ayanamsaType String, mahadasha GetCurrentDashaResponseMahadasha, antardasha GetCurrentDashaResponseAntardasha, pratyantardasha GetCurrentDashaResponsePratyantardasha, sookshmaDasha GetCurrentDashaResponseSookshmaDasha, pranaDasha GetCurrentDashaResponsePranaDasha, interpretation GetCurrentDashaResponseInterpretation, commonHouses GetCurrentDashaResponseCommonHouses?, remainingInMahadasha GetCurrentDashaResponseRemainingInMahadasha, remainingInAntardasha GetCurrentDashaResponseRemainingInAntardasha, remainingInPratyantardasha GetCurrentDashaResponseRemainingInPratyantardasha, remainingInSookshma GetCurrentDashaResponseRemainingInSookshma, remainingInPrana GetCurrentDashaResponseRemainingInPrana
+// Returns GetCurrentDashaResponse: houseThemes Map<String, List<String>>?, focus String?, moonNakshatra int, nakshatraName String, nakshatraLord String, moonLongitude num, ayanamsa num, ayanamsaType String, frame GetCurrentDashaResponseFrame, mahadasha GetCurrentDashaResponseMahadasha, antardasha GetCurrentDashaResponseAntardasha, pratyantardasha GetCurrentDashaResponsePratyantardasha, sookshmaDasha GetCurrentDashaResponseSookshmaDasha, pranaDasha GetCurrentDashaResponsePranaDasha, interpretation GetCurrentDashaResponseInterpretation, commonHouses GetCurrentDashaResponseCommonHouses?, remainingInMahadasha GetCurrentDashaResponseRemainingInMahadasha, remainingInAntardasha GetCurrentDashaResponseRemainingInAntardasha, remainingInPratyantardasha GetCurrentDashaResponseRemainingInPratyantardasha, remainingInSookshma GetCurrentDashaResponseRemainingInSookshma, remainingInPrana GetCurrentDashaResponseRemainingInPrana
 
 // Get all 9 Mahadasha periods (120-year cycle)
 final result = await roxy.vedicAstrology.getMajorDashas(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, focus: Focus.general);
-// Returns GetMajorDashasResponse: houseThemes Map<String, List<String>>?, focus String?, moonNakshatra int, nakshatraName String, nakshatraLord String, moonLongitude num, ayanamsa num, ayanamsaType String, birthDashaBalance GetMajorDashasResponseBirthDashaBalance, mahadashas List<GetMajorDashasResponseMahadashasItem>, totalYears num
+// Returns GetMajorDashasResponse: houseThemes Map<String, List<String>>?, focus String?, moonNakshatra int, nakshatraName String, nakshatraLord String, moonLongitude num, ayanamsa num, ayanamsaType String, frame GetMajorDashasResponseFrame, birthDashaBalance GetMajorDashasResponseBirthDashaBalance, mahadashas List<GetMajorDashasResponseMahadashasItem>, totalYears num
 
 // Get all Antardashas (sub-periods) for a specific Mahadasha
 final result = await roxy.vedicAstrology.getSubDashas(mahadasha: Mahadasha.jupiter, date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, focus: Focus.general);
-// Returns GetSubDashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, mahadashaPeriod GetSubDashasResponseMahadashaPeriod, antardashas List<GetSubDashasResponseAntardashasItem>
+// Returns GetSubDashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, frame GetSubDashasResponseFrame, mahadashaPeriod GetSubDashasResponseMahadashaPeriod, antardashas List<GetSubDashasResponseAntardashasItem>
 
 // Get all Pratyantardashas (antara periods) for a Mahadasha and Antardasha
 final result = await roxy.vedicAstrology.getPratyantardashas(mahadasha: Mahadasha.saturn, antardasha: Antardasha.venus, date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, focus: Focus.general);
-// Returns GetPratyantardashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, antardashaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, antardashaPeriod GetPratyantardashasResponseAntardashaPeriod, pratyantardashas List<GetPratyantardashasResponsePratyantardashasItem>
+// Returns GetPratyantardashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, antardashaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, frame GetPratyantardashasResponseFrame, antardashaPeriod GetPratyantardashasResponseAntardashaPeriod, pratyantardashas List<GetPratyantardashasResponsePratyantardashasItem>
 
 // Get all Sookshma dashas for a Mahadasha, Antardasha and Pratyantardasha
 final result = await roxy.vedicAstrology.getSookshmaDashas(mahadasha: Mahadasha.saturn, antardasha: Antardasha.venus, pratyantardasha: Pratyantardasha.rahu, date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, focus: Focus.general);
-// Returns GetSookshmaDashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, antardashaLord String, pratyantardashaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, pratyantardashaPeriod GetSookshmaDashasResponsePratyantardashaPeriod, sookshmaDashas List<GetSookshmaDashasResponseSookshmaDashasItem>
+// Returns GetSookshmaDashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, antardashaLord String, pratyantardashaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, frame GetSookshmaDashasResponseFrame, pratyantardashaPeriod GetSookshmaDashasResponsePratyantardashaPeriod, sookshmaDashas List<GetSookshmaDashasResponseSookshmaDashasItem>
 
 // Get all Prana dashas for a Mahadasha, Antardasha, Pratyantardasha and Sookshma
 final result = await roxy.vedicAstrology.getPranaDashas(mahadasha: Mahadasha.saturn, antardasha: Antardasha.venus, pratyantardasha: Pratyantardasha.rahu, sookshma: Sookshma.jupiter, date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, significators: false, nodeType: NodeType.mean, focus: Focus.general);
-// Returns GetPranaDashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, antardashaLord String, pratyantardashaLord String, sookshmaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, sookshmaPeriod GetPranaDashasResponseSookshmaPeriod, pranaDashas List<GetPranaDashasResponsePranaDashasItem>
+// Returns GetPranaDashasResponse: houseThemes Map<String, List<String>>?, focus String?, mahadashaLord String, antardashaLord String, pratyantardashaLord String, sookshmaLord String, moonLongitude num, ayanamsa num, ayanamsaType String, frame GetPranaDashasResponseFrame, sookshmaPeriod GetPranaDashasResponseSookshmaPeriod, pranaDashas List<GetPranaDashasResponsePranaDashasItem>
 
 // Daily Reading - Composed Gochara, Panchanga and Dasha for one native on one day
 final result = await roxy.vedicAstrology.getVedicDailyReading(birthDate: '1984-11-03', birthTime: '01:35:00', latitude: 28.8944, longitude: 76.5894, timezone: NumOrString.number(5.5), date: '2026-06-21', nodeType: NodeType.mean, focus: Focus.general);
@@ -294,15 +294,15 @@ final result = await roxy.vedicAstrology.getKpAyanamsa(date: '2025-12-26', time:
 
 // Get KP planetary positions with sub-lords
 final result = await roxy.vedicAstrology.getKpPlanets(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.kpNewcomb, ayanamsaValue: 24, nodeType: NodeType.mean);
-// Returns KPPlanetsResponse: ayanamsa num, planets List<KPPlanetsResponsePlanetsItem>
+// Returns KPPlanetsResponse: ayanamsa num, frame KPPlanetsResponseFrame, planets List<KPPlanetsResponsePlanetsItem>
 
 // Get KP Placidus house cusps with sub-lords
 final result = await roxy.vedicAstrology.getKpCusps(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.kpNewcomb, ayanamsaValue: 24, focus: Focus.general);
-// Returns KPCuspsResponse: ayanamsa num, houseSystem String, cusps List<KPCuspsResponseCuspsItem>, houseThemes Map<String, List<String>>, focus String
+// Returns KPCuspsResponse: ayanamsa num, frame KPCuspsResponseFrame, houseSystem String, cusps List<KPCuspsResponseCuspsItem>, houseThemes Map<String, List<String>>, focus String
 
 // Generate complete KP birth chart
 final result = await roxy.vedicAstrology.generateKpChart(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.kpNewcomb, ayanamsaValue: 24, nodeType: NodeType.mean, focus: Focus.general);
-// Returns KPChartResponse: meta KPChartResponseMeta, ascendant KPChartResponseAscendant, cusps List<KPChartResponseCuspsItem>, planets List<KPChartResponsePlanetsItem>, nodes KPChartResponseNodes, significators KPChartResponseSignificators, houseThemes Map<String, List<String>>, focus String
+// Returns KPChartResponse: meta KPChartResponseMeta, frame KPChartResponseFrame, ascendant KPChartResponseAscendant, cusps List<KPChartResponseCuspsItem>, planets List<KPChartResponsePlanetsItem>, nodes KPChartResponseNodes, significators KPChartResponseSignificators, houseThemes Map<String, List<String>>, focus String
 
 // Get KP ruling planets with optional significators
 final result = await roxy.vedicAstrology.getKpRulingPlanets(latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), datetime: '2025-01-15T10:30:00Z', birthDate: '1990-07-04', birthTime: '10:12:00', nodeType: NodeType.mean, focus: Focus.general);
@@ -322,27 +322,27 @@ final result = await roxy.vedicAstrology.getKpRasiChanges(planet: Planet.sun, st
 
 // Get KP planets at time intervals
 final result = await roxy.vedicAstrology.getKpPlanetsInterval(startDatetime: '2025-01-15T00:00:00Z', endDatetime: '2025-01-15T23:59:00Z', intervalMinutes: 60, latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.kpNewcomb, nodeType: NodeType.mean);
-// Returns KPPlanetsIntervalResponse: startDatetime String, endDatetime String, intervalMinutes num, totalIntervals num, ayanamsa String, ayanamsaValue num, intervals List<KPPlanetsIntervalResponseIntervalsItem>
+// Returns KPPlanetsIntervalResponse: startDatetime String, endDatetime String, intervalMinutes num, totalIntervals num, ayanamsa String, ayanamsaValue num, frame KPPlanetsIntervalResponseFrame, intervals List<KPPlanetsIntervalResponseIntervalsItem>
 
 // Cast a KP horary (Prashna) chart from a number 1-249 - KP Horary API
 final result = await roxy.vedicAstrology.castKpHoraryChart(horaryNumber: 108, date: '2026-03-08', time: '14:30:00', latitude: 19.076, longitude: 72.8777, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.kpNewcomb, ayanamsaValue: 24, nodeType: NodeType.mean, focus: Focus.general);
-// Returns KPHoraryResponse: horaryNumber int, questionTime String, ayanamsaType String, ayanamsaDegrees num, ascendant KPHoraryResponseAscendant, cusps List<KPHoraryResponseCuspsItem>, planets List<KPHoraryResponsePlanetsItem>, rulingPlanets KPHoraryResponseRulingPlanets, significators KPHoraryResponseSignificators, houseThemes Map<String, List<String>>, focus String
+// Returns KPHoraryResponse: horaryNumber int, questionTime String, ayanamsaType String, ayanamsaDegrees num, frame KPHoraryResponseFrame, ascendant KPHoraryResponseAscendant, cusps List<KPHoraryResponseCuspsItem>, planets List<KPHoraryResponsePlanetsItem>, rulingPlanets KPHoraryResponseRulingPlanets, significators KPHoraryResponseSignificators, houseThemes Map<String, List<String>>, focus String
 
 // Daily finance score from four KP sub lord layers - KP Daily Finance API
 final result = await roxy.vedicAstrology.getKpDailyFinance(birthDate: '1990-06-15', birthTime: '07:30:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), date: '2026-09-14', time: '12:00:00', ayanamsa: Ayanamsa.kpNewcomb, nodeType: NodeType.mean, gainHouses: [2, 11], lossHouses: [6, 8, 12], weights: KPDailyFinanceRequestWeights(cusps: 30, dasha: 40, rulingPlanets: 15, moonWindows: 15));
-// Returns KPDailyFinanceResponse: date String, readingAt String, ayanamsa String?, ayanamsaDegrees num, houses KPDailyFinanceResponseHouses, significators KPDailyFinanceResponseSignificators, layers KPDailyFinanceResponseLayers, score num, band String, bestWindow KPDailyFinanceResponseBestWindow?, worstWindows List<KPDailyFinanceResponseWorstWindowsItem>
+// Returns KPDailyFinanceResponse: date String, readingAt String, ayanamsa String?, ayanamsaDegrees num, frame KPDailyFinanceResponseFrame, houses KPDailyFinanceResponseHouses, significators KPDailyFinanceResponseSignificators, layers KPDailyFinanceResponseLayers, score num, band String, bestWindow KPDailyFinanceResponseBestWindow?, worstWindows List<KPDailyFinanceResponseWorstWindowsItem>
 
 // Get planetary aspects (Drishti) - Mutual aspects between all planets
 final result = await roxy.vedicAstrology.calculateDrishti(date: '2026-02-03', time: '12:00:00', latitude: 17.385044, longitude: 78.486671, timezone: NumOrString.number(5.5), coordinateSystem: CoordinateSystem.sidereal);
-// Returns CalculateDrishtiResponse: datetime String, planets List<CalculateDrishtiResponsePlanetsItem>, aspects List<CalculateDrishtiResponseAspectsItem>, aspectTable List<CalculateDrishtiResponseAspectTableItem>, mutualAspects List<CalculateDrishtiResponseMutualAspectsItem>
+// Returns CalculateDrishtiResponse: frame CalculateDrishtiResponseFrame, datetime String, planets List<CalculateDrishtiResponsePlanetsItem>, aspects List<CalculateDrishtiResponseAspectsItem>, aspectTable List<CalculateDrishtiResponseAspectTableItem>, mutualAspects List<CalculateDrishtiResponseMutualAspectsItem>
 
 // Monthly Planetary Aspects - Major and minor aspect events for a month
 final result = await roxy.vedicAstrology.getMonthlyAspects(year: 2026, month: 2, timezone: NumOrString.number(5.5), coordinateSystem: CoordinateSystem.sidereal);
-// Returns GetMonthlyAspectsResponse: year num, month num, timezone num, events List<GetMonthlyAspectsResponseEventsItem>
+// Returns GetMonthlyAspectsResponse: frame GetMonthlyAspectsResponseFrame, year num, month num, timezone num, events List<GetMonthlyAspectsResponseEventsItem>
 
 // Monthly Lunar Aspects - Moon aspect events with all planets for a month
 final result = await roxy.vedicAstrology.getLunarAspects(year: 2026, month: 2, timezone: NumOrString.number(5.5), coordinateSystem: CoordinateSystem.sidereal);
-// Returns GetLunarAspectsResponse: year num, month num, timezone num, events List<GetLunarAspectsResponseEventsItem>
+// Returns GetLunarAspectsResponse: frame GetLunarAspectsResponseFrame, year num, month num, timezone num, events List<GetLunarAspectsResponseEventsItem>
 
 // Transit Analysis - Compare current planets to natal chart (Gochar)
 final result = await roxy.vedicAstrology.calculateTransit(birthDate: '1990-07-04', birthTime: '10:12:00', transitDate: '2026-02-03', transitTime: '12:00:00', latitude: 17.385044, longitude: 78.486671, timezone: NumOrString.number(5.5), coordinateSystem: CoordinateSystem.sidereal);
@@ -350,7 +350,7 @@ final result = await roxy.vedicAstrology.calculateTransit(birthDate: '1990-07-04
 
 // Monthly Transit - Planetary sign changes for an entire month
 final result = await roxy.vedicAstrology.getMonthlyTransits(year: 2026, month: 2, timezone: NumOrString.number(5.5), coordinateSystem: CoordinateSystem.sidereal);
-// Returns GetMonthlyTransitsResponse: year num, month num, timezone num, startingPositions List<GetMonthlyTransitsResponseStartingPositionsItem>, transitEvents List<GetMonthlyTransitsResponseTransitEventsItem>
+// Returns GetMonthlyTransitsResponse: frame GetMonthlyTransitsResponseFrame, year num, month num, timezone num, startingPositions List<GetMonthlyTransitsResponseStartingPositionsItem>, transitEvents List<GetMonthlyTransitsResponseTransitEventsItem>
 
 // Declination Parallels - Planets at same or opposite declination
 final result = await roxy.vedicAstrology.calculateParallels(date: '2026-02-03', time: '12:00:00', latitude: 17.385044, longitude: 78.486671, timezone: NumOrString.number(5.5), orb: 1.5);
@@ -362,7 +362,7 @@ final result = await roxy.vedicAstrology.getMonthlyParallels(year: 2026, month: 
 
 // Ecliptic Crossings - When planets cross the ecliptic plane
 final result = await roxy.vedicAstrology.getEclipticCrossings(year: 2026, timezone: NumOrString.number(5.5), coordinateSystem: CoordinateSystem.sidereal);
-// Returns GetEclipticCrossingsResponse: year num, timezone num, events List<GetEclipticCrossingsResponseEventsItem>
+// Returns GetEclipticCrossingsResponse: frame GetEclipticCrossingsResponseFrame, year num, timezone num, events List<GetEclipticCrossingsResponseEventsItem>
 
 // List all 12 Rashis - Vedic Zodiac Signs Reference
 final result = await roxy.vedicAstrology.listRashis();
@@ -921,7 +921,7 @@ final result = await roxy.kabbalah.getDailySephirah(date: '2026-04-04', timezone
 
 ## Tarot: `roxy.tarot`
 
-Tarot reading API with the complete 78-card Rider-Waite-Smith deck and card meanings for love, career, health, and sp...
+Tarot reading API with an original 78-card deck that takes your brand colours, and card meanings in the Rider-Waite-S...
 
 [API reference](https://roxyapi.com/api-reference/tarot)
 
