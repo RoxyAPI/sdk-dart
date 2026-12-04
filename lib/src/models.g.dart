@@ -29692,10 +29692,10 @@ extension type KalsarpaResponse.fromJson(Map<String, Object?> json)
   /// Whether Kalsarpa dosha (Kalsarpa yoga) is present, all planets hemmed between Rahu-Ketu axis
   bool get present => read(json, 'present', asBool);
 
-  /// Kalsarpa dosha intensity based on Rahu-Ketu house positions
+  /// Kalsarpa dosha intensity; every present Kalsarpa reads Moderate
   String? get severity => readOrNull(json, 'severity', asString);
 
-  /// One of 12 Kalsarpa types based on Rahu house position (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)
+  /// One of 12 Kalsarpa types named by the house Rahu occupies from the Lagna (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)
   String? get type => readOrNull(json, 'type', asString);
 
   /// Human-readable Kalsarpa dosha analysis with Rahu-Ketu axis details
@@ -29718,7 +29718,7 @@ extension type KalsarpaResponseEffects.fromJson(Map<String, Object?> json)
   /// Impact on professional growth and career progress
   String get career => read(json, 'career', asString);
 
-  /// Physical and mental health implications
+  /// Classical counsel on routine and care
   String get health => read(json, 'health', asString);
 
   /// Impact on family bonds and personal relationships
@@ -32325,7 +32325,7 @@ extension type ManglikResponse.fromJson(Map<String, Object?> json)
   /// Human-readable Manglik dosha analysis with Mars house placement
   String get description => read(json, 'description', asString);
 
-  /// Classical cancellation factors that reduce Manglik dosha severity (own sign, exaltation, benefic aspects)
+  /// Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
   List<String>? get exceptions =>
       readOrNull(json, 'exceptions', listOf(asString));
 
