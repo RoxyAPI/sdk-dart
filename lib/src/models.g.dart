@@ -17836,7 +17836,7 @@ extension type GetBasicPanchangResponseKarana.fromJson(
   /// Karana type: Movable (repeating, generally auspicious) or Fixed (occur once per month).
   String? get type => readOrNull(json, 'type', asString);
 
-  /// Activity suitability and characteristics of this karana for muhurta selection.
+  /// What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
   String? get characteristics => readOrNull(json, 'characteristics', asString);
 }
 
@@ -17863,7 +17863,7 @@ extension type GetBasicPanchangResponseNakshatra.fromJson(
   /// Traditional symbol representing this nakshatra. Reflects core energy and life themes.
   String? get symbol => readOrNull(json, 'symbol', asString);
 
-  /// Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+  /// What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
   String? get characteristics => readOrNull(json, 'characteristics', asString);
 }
 
@@ -17901,7 +17901,7 @@ extension type GetBasicPanchangResponseYoga.fromJson(Map<String, Object?> json)
   /// Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.
   String get name => read(json, 'name', asString);
 
-  /// Characteristics and auspiciousness of this yoga for activity planning.
+  /// What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
   String? get characteristics => readOrNull(json, 'characteristics', asString);
 }
 
@@ -20311,6 +20311,13 @@ extension type GetDailyZodiacReadingResponseYear.fromJson(
 
 extension type GetDetailedPanchangResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// Daily panchang interpretation
+  GetDetailedPanchangResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(GetDetailedPanchangResponseInterpretation.fromJson),
+  );
+
   /// Date for which panchang is calculated.
   String get date => read(json, 'date', asString);
 
@@ -20615,6 +20622,18 @@ extension type GetDetailedPanchangResponseHora.fromJson(
   String get end => read(json, 'end', asString);
 }
 
+/// Daily panchang interpretation
+extension type GetDetailedPanchangResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// The day theme in one line, from the tithi.
+  String get summary => read(json, 'summary', asString);
+
+  /// The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+  String get detailed => read(json, 'detailed', asString);
+}
+
 /// Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.
 extension type GetDetailedPanchangResponseKarana.fromJson(
   Map<String, Object?> json
@@ -20629,7 +20648,7 @@ extension type GetDetailedPanchangResponseKarana.fromJson(
   /// Karana type: Movable (repeating, generally auspicious) or Fixed (occur once per month).
   String? get type => readOrNull(json, 'type', asString);
 
-  /// Activity suitability and characteristics of this karana for muhurta selection.
+  /// What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
   String? get characteristics => readOrNull(json, 'characteristics', asString);
 }
 
@@ -20683,7 +20702,7 @@ extension type GetDetailedPanchangResponseNakshatra.fromJson(
   /// Traditional symbol representing this nakshatra. Reflects core energy and life themes.
   String? get symbol => readOrNull(json, 'symbol', asString);
 
-  /// Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+  /// What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
   String? get characteristics => readOrNull(json, 'characteristics', asString);
 }
 
@@ -20992,7 +21011,7 @@ extension type GetDetailedPanchangResponseYoga.fromJson(
   /// Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.
   String get name => read(json, 'name', asString);
 
-  /// Characteristics and auspiciousness of this yoga for activity planning.
+  /// What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
   String? get characteristics => readOrNull(json, 'characteristics', asString);
 }
 
