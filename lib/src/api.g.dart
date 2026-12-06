@@ -2121,7 +2121,7 @@ final class VedicAstrologyApi {
   ///
   /// Complete daily panchang with all five limbs (Tithi, Nakshatra, Yoga, Karana, Vara) plus sunrise, sunset, moonrise, moonset times. Includes inauspicious periods (Rahu Kaal, Yamaganda, Gulika Kaal) and auspicious windows (Abhijit Muhurta, Brahma Muhurta). Current planetary hora with start/end times. Essential for muhurta selection, daily horoscope apps, Hindu calendar integration, and electional astrology. Accurate calculations based on observer location.
   ///
-  /// - `date`: Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+  /// - `date`: Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
   /// - `latitude`: Observer latitude in decimal degrees. Determines sunrise and sunset times which define day/night boundaries for muhurta calculations.
   /// - `longitude`: Observer longitude in decimal degrees. Affects local time calculations for sunrise, sunset, and muhurta period boundaries.
   /// - `timezone`: Timezone: an IANA name (e.g. "America/New_York", "Europe/London", or `cities[0].timezone` from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time. Send the timezone that matches the coordinates: sunrise, sunset and every muhurta boundary are found by searching forward from local midnight, so the default anchors the search to an Indian day. Omitting it for a location outside IST returns a correctly ordered set of periods for the wrong window, shifted by the difference between 5.5 and the real offset. Defaults to 5.5 (IST).
@@ -2153,7 +2153,7 @@ final class VedicAstrologyApi {
   ///
   /// Calculate Choghadiya (Chaughadia) muhurta timings for any date and location. Divides day (sunrise to sunset) and night (sunset to next sunrise) into 8 equal auspicious/inauspicious periods. Each period ruled by a planet: Udveg (Sun, bad), Amrit (Moon, good), Rog (Mars, bad), Labh (Mercury, good), Shubh (Jupiter, good), Char (Venus, good), Kaal (Saturn, bad). Essential for muhurta selection, daily planning, and traditional Hindu timekeeping. Choghadiya calculator API, daily muhurat timings, auspicious time finder.
   ///
-  /// - `date`: Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+  /// - `date`: Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
   /// - `latitude`: Observer latitude in decimal degrees. Determines sunrise and sunset times which define day/night boundaries for muhurta calculations.
   /// - `longitude`: Observer longitude in decimal degrees. Affects local time calculations for sunrise, sunset, and muhurta period boundaries.
   /// - `timezone`: Timezone: an IANA name (e.g. "America/New_York", "Europe/London", or `cities[0].timezone` from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time. Used for accurate sunrise/sunset calculation and output time formatting. Essential for correct Choghadiya periods outside IST. Defaults to 5.5 (IST).
@@ -2182,7 +2182,7 @@ final class VedicAstrologyApi {
   ///
   /// Calculate all 24 Hora (planetary hour) periods for any date and location. Day is divided into 12 equal horas from sunrise to sunset, night into 12 equal horas from sunset to next sunrise. Each hora is ruled by a planet in the Chaldean sequence starting from the day lord. Hora timings API, planetary hours calculator, Vedic hora chart, electional astrology timing.
   ///
-  /// - `date`: Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+  /// - `date`: Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
   /// - `latitude`: Observer latitude in decimal degrees. Determines sunrise and sunset times which define day/night boundaries for muhurta calculations.
   /// - `longitude`: Observer longitude in decimal degrees. Affects local time calculations for sunrise, sunset, and muhurta period boundaries.
   /// - `timezone`: Timezone: an IANA name (e.g. "America/New_York", "Europe/London", or `cities[0].timezone` from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time. Used for accurate sunrise/sunset calculation and output time formatting. Essential for correct Hora periods outside IST. Defaults to 5.5 (IST).
@@ -2969,7 +2969,7 @@ final class VedicAstrologyApi {
 
   /// Transit Analysis - Compare current planets to natal chart (Gochar)
   ///
-  /// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+  /// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
   ///
   /// - `birthDate`: Birth date in YYYY-MM-DD format. Used to calculate the natal chart against which transits are analyzed.
   /// - `birthTime`: Birth time in HH:MM:SS format (24-hour). Critical for accurate natal Lagna and Placidus house cusps which determine transit house placements.
@@ -2979,6 +2979,7 @@ final class VedicAstrologyApi {
   /// - `longitude`: Observer longitude in decimal degrees. Affects local sidereal time for Lagna and house calculations.
   /// - `timezone`: Timezone: an IANA name (e.g. "America/New_York", "Europe/London", or `cities[0].timezone` from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time. The birth moment and the transit moment are each resolved at their own date and time. Defaults to 5.5 (IST).
   /// - `coordinateSystem`: Coordinate system for longitude output. "sidereal" (Nirayana) uses Lahiri ayanamsa, the standard for Vedic astrology. "tropical" (Sayana) uses raw ecliptic longitude matching Western astrology. Defaults to "sidereal".
+  /// - `lang`: Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
   ///
   /// `POST /vedic-astrology/transit`
   Future<CalculateTransitResponse> calculateTransit({
@@ -2990,10 +2991,12 @@ final class VedicAstrologyApi {
     required num longitude,
     NumOrString? timezone,
     CoordinateSystem? coordinateSystem,
+    Lang? lang,
   }) async => model(CalculateTransitResponse.fromJson)(
     await _transport.send(
       'POST',
       '/vedic-astrology/transit',
+      query: <String, Object?>{'lang': ?lang?.wire},
       body: <String, Object?>{
         'birthDate': birthDate,
         'birthTime': birthTime,
@@ -8098,6 +8101,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/natal`
@@ -8113,6 +8117,7 @@ final class ReportsApi {
     NatalReportRequestBranding? branding,
     NatalReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateNatalReportResponse.fromJson)(
     await _transport.send(
@@ -8131,6 +8136,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8147,6 +8153,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/synastry`
@@ -8158,6 +8165,7 @@ final class ReportsApi {
     SynastryReportRequestBranding? branding,
     SynastryReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateSynastryReportResponse.fromJson)(
     await _transport.send(
@@ -8172,6 +8180,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8192,6 +8201,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/kundli`
@@ -8207,6 +8217,7 @@ final class ReportsApi {
     KundliReportRequestBranding? branding,
     KundliReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateKundliReportResponse.fromJson)(
     await _transport.send(
@@ -8225,6 +8236,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8242,6 +8254,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/matchmaking`
@@ -8254,6 +8267,7 @@ final class ReportsApi {
     MatchmakingReportRequestBranding? branding,
     MatchmakingReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateMatchmakingReportResponse.fromJson)(
     await _transport.send(
@@ -8269,6 +8283,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8289,6 +8304,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/yearly-forecast`
@@ -8304,6 +8320,7 @@ final class ReportsApi {
     YearlyForecastReportRequestBranding? branding,
     YearlyForecastReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateYearlyForecastReportResponse.fromJson)(
     await _transport.send(
@@ -8322,6 +8339,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8341,6 +8359,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/human-design`
@@ -8355,6 +8374,7 @@ final class ReportsApi {
     HumanDesignReportRequestBranding? branding,
     HumanDesignReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateHumanDesignReportResponse.fromJson)(
     await _transport.send(
@@ -8372,6 +8392,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8395,6 +8416,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/bazi`
@@ -8413,6 +8435,7 @@ final class ReportsApi {
     BaziReportRequestBranding? branding,
     BaziReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateBaziReportResponse.fromJson)(
     await _transport.send(
@@ -8434,6 +8457,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8453,6 +8477,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/numerology`
@@ -8467,6 +8492,7 @@ final class ReportsApi {
     NumerologyReportRequestBranding? branding,
     NumerologyReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateNumerologyReportResponse.fromJson)(
     await _transport.send(
@@ -8484,6 +8510,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',
@@ -8500,6 +8527,7 @@ final class ReportsApi {
   /// - `branding`: White-label branding for this report. Every field is optional and nothing is stored: send it with each request.
   /// - `page`: Page layout of the PDF.
   /// - `readings`: Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
+  /// - `saveToken`: The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
   /// - `lang`: Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
   ///
   /// `POST /reports/tarot`
@@ -8511,6 +8539,7 @@ final class ReportsApi {
     TarotReportRequestBranding? branding,
     TarotReportRequestPage? page,
     bool? readings,
+    String? saveToken,
     Lang? lang,
   }) async => model(GenerateTarotReportResponse.fromJson)(
     await _transport.send(
@@ -8525,6 +8554,7 @@ final class ReportsApi {
         'branding': ?branding,
         'page': ?page,
         'readings': ?readings,
+        'saveToken': ?saveToken,
       },
     ),
     'response',

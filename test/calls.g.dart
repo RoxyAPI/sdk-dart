@@ -1571,6 +1571,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateSynastryReport(
     person1: SynastryReportRequestPerson1(
@@ -1608,6 +1609,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateKundliReport(
     date: '1990-07-04',
@@ -1633,6 +1635,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateMatchmakingReport(
     person1: MatchmakingReportRequestPerson1(
@@ -1667,6 +1670,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateYearlyForecastReport(
     date: '1990-07-15',
@@ -1692,6 +1696,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateHumanDesignReport(
     date: '1990-07-15',
@@ -1716,6 +1721,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateBaziReport(
     date: '1990-06-15',
@@ -1744,6 +1750,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateNumerologyReport(
     fullName: 'John William Smith',
@@ -1768,6 +1775,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.reports.generateTarotReport(
     spread: Spread.celticCross,
@@ -1789,6 +1797,7 @@ Future<void> calls(Roxy roxy) async {
       theme: Theme.practitioner,
     ),
     readings: true,
+    saveToken: '1767225600.q3Vb0mK8xZp2LwT9sRcE4a',
   );
   await roxy.languages.getFieldLabels();
   await roxy.languages.listLanguages();

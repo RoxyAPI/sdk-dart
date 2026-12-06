@@ -9506,6 +9506,9 @@ extension type CalculateTransitResponse.fromJson(Map<String, Object?> json)
         listOf(model(CalculateTransitResponseTransitingPlanetsItem.fromJson)),
       );
 
+  /// The whole gochara reading for this date, counted from the natal Moon sign (Janma Rashi) as classical transit reading counts it: which slow grahas support and which strain, Saturn named period with its end month when it holds one (the three phases of Sade Sati, Kantaka, Ashtama), the Moon of the day, and one invitation. Written in second person in the requested language; one birth reads one text for one sky.
+  String get interpretation => read(json, 'interpretation', asString);
+
   /// Highlighted transits from slow-moving planets (Jupiter, Saturn, Rahu, Ketu), most impactful for Gochar analysis.
   List<CalculateTransitResponseKeyTransitsItem> get keyTransits => read(
     json,
@@ -9531,7 +9534,7 @@ extension type CalculateTransitResponseKeyTransitsItem.fromJson(
   /// Slow-moving planet (Jupiter, Saturn, Rahu, Ketu) forming a significant transit.
   String get planet => read(json, 'planet', asString);
 
-  /// Human-readable transit summary, naming the rashi being transited and both house readings: from the Lagna, then from the natal Moon.
+  /// The reading of this transit in the requested language: the rashi and its house from the natal Moon with the months the graha entered and leaves that sign, what the transit invites attention to, the classical verdict it reaches (favourable house, vedha, bindus, dignity) and the house it crosses from the Lagna.
   String get description => read(json, 'description', asString);
 
   /// Natal house being transited by this slow graha, counted whole-sign from the Lagna. Mirrors natalHouse on the matching transitingPlanets entry.
@@ -9540,10 +9543,10 @@ extension type CalculateTransitResponseKeyTransitsItem.fromJson(
   /// House being transited by this slow graha counted from the natal Moon sign (Janma Rashi), the classical Gochara reference. Mirrors houseFromMoon on the matching transitingPlanets entry.
   num get houseFromMoon => read(json, 'houseFromMoon', asNum);
 
-  /// Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary.
+  /// Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary, labelled in the requested language.
   List<String> get aspects => read(json, 'aspects', listOf(asString));
 
-  /// Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading. Empty for Rahu and Ketu, which cast none.
+  /// Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading, labelled in the requested language. Empty for Rahu and Ketu, which cast none.
   List<String> get drishti => read(json, 'drishti', listOf(asString));
 }
 
@@ -9985,7 +9988,7 @@ extension type CalculateZodiacAnimalResponse.fromJson(Map<String, Object?> json)
   /// Yin or yang polarity of the branch. The twelve branches alternate, starting yang at zi, so the six odd-numbered animals are yang and the six even-numbered are yin.
   String get polarity => read(json, 'polarity', asString);
 
-  /// Composed reading of the sign under its year phase. The sign contributes the temperament and the phase contributes the register.
+  /// The sign reading in the second person: the temperament of the animal, how the year element meets the animal own fixed element in the five-element cycle, and one invitation. Shared by everyone born in that sexagenary year, as a year sign is.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// The school parameters this answer was computed under, echoed so the result is self-describing.
@@ -12143,7 +12146,7 @@ extension type GenerateBaziChartResponse.fromJson(Map<String, Object?> json)
     listOf(model(GenerateBaziChartResponseInteractionsItem.fromJson)),
   );
 
-  /// One-paragraph reading composed from the Day Master nature and the seasonal state of its element in the birth month. The narrative entry point for a chart, for a consumer that renders one block before the detail.
+  /// The whole-chart reading in the second person, written for this chart: the Day Master and its season, the element balance read through what each strong or missing element is to the Day Master, the Ten God of the month branch that frames the chart, and the pillar interactions that matter most, each named with the life areas it joins. One person reads the same text on every call. The narrative entry point for a chart, for a consumer that renders one block before the detail.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -12510,6 +12513,9 @@ extension type GenerateBaziReportResponse.fromJson(Map<String, Object?> json)
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GenerateBirthProfileResponse.fromJson(Map<String, Object?> json)
@@ -13922,6 +13928,9 @@ extension type GenerateHumanDesignReportResponse.fromJson(
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GenerateKundliReportResponse.fromJson(Map<String, Object?> json)
@@ -13949,6 +13958,9 @@ extension type GenerateKundliReportResponse.fromJson(Map<String, Object?> json)
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GenerateLunarReturnResponse.fromJson(Map<String, Object?> json)
@@ -14517,6 +14529,9 @@ extension type GenerateMatchmakingReportResponse.fromJson(
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GenerateMayanChartResponse.fromJson(Map<String, Object?> json)
@@ -15049,6 +15064,9 @@ extension type GenerateNatalReportResponse.fromJson(Map<String, Object?> json)
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GenerateNumerologyChartResponse.fromJson(
@@ -16068,6 +16086,9 @@ extension type GenerateNumerologyReportResponse.fromJson(
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GeneratePlanetaryReturnResponse.fromJson(
@@ -16636,6 +16657,9 @@ extension type GenerateSynastryReportResponse.fromJson(
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GenerateTarotReportResponse.fromJson(Map<String, Object?> json)
@@ -16663,6 +16687,9 @@ extension type GenerateTarotReportResponse.fromJson(Map<String, Object?> json)
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 /// The single birth subject this forecast is built for. One object only, never an array.
@@ -16988,6 +17015,9 @@ extension type GenerateYearlyForecastReportResponse.fromJson(
 
   /// The report as CommonMark. Present when format is markdown.
   String? get markdown => readOrNull(json, 'markdown', asString);
+
+  /// Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+  String? get saveToken => readOrNull(json, 'saveToken', asString);
 }
 
 extension type GetAlmanacDayResponse.fromJson(Map<String, Object?> json)
@@ -29717,10 +29747,10 @@ extension type KalsarpaResponse.fromJson(Map<String, Object?> json)
   /// One of 12 Kalsarpa types named by the house Rahu occupies from the Lagna (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)
   String? get type => readOrNull(json, 'type', asString);
 
-  /// Human-readable Kalsarpa dosha analysis with Rahu-Ketu axis details
+  /// The Kalsarpa reading: when present, the type and the Rahu and Ketu houses named once, then the axis read for this birth; when absent, the planets outside the arc named
   String get description => read(json, 'description', asString);
 
-  /// Traditional Vedic remedies for Kalsarpa dosha including puja, mantras, and spiritual practices
+  /// Eight practices tradition names for Kalsarpa dosha, one sentence each: mantras, Shiva worship, Nag Panchami, temple puja and giving
   List<String>? get remedies => readOrNull(json, 'remedies', listOf(asString));
 
   /// Kalsarpa dosha effects on career, health, mindset, and relationships
@@ -29731,22 +29761,22 @@ extension type KalsarpaResponse.fromJson(Map<String, Object?> json)
 /// Kalsarpa dosha effects on career, health, mindset, and relationships
 extension type KalsarpaResponseEffects.fromJson(Map<String, Object?> json)
     implements Object {
-  /// When Kalsarpa effects are most active in Vimshottari dasha
+  /// When tradition reads the pattern as most active in the Vimshottari dasha sequence
   String get duration => read(json, 'duration', asString);
 
-  /// Impact on professional growth and career progress
+  /// Work that suits the axis of this Kalsarpa type, read from the house of Rahu
   String get career => read(json, 'career', asString);
 
-  /// Classical counsel on routine and care
+  /// What tradition advises attending to: routine, rest and pace
   String get health => read(json, 'health', asString);
 
-  /// Impact on family bonds and personal relationships
+  /// How the axis of this Kalsarpa type shows in close bonds
   String get relationships => read(json, 'relationships', asString);
 
-  /// Psychological and emotional effects
+  /// The inner life of this axis
   String get mindset => read(json, 'mindset', asString);
 
-  /// Potential spiritual and personal growth benefits
+  /// The strength tradition credits to this Kalsarpa type
   String get positive => read(json, 'positive', asString);
 }
 
@@ -32341,14 +32371,14 @@ extension type ManglikResponse.fromJson(Map<String, Object?> json)
   /// Manglik dosha intensity, Mild (houses 2, 12), Moderate (houses 4, 7), Severe (houses 1, 8)
   String? get severity => readOrNull(json, 'severity', asString);
 
-  /// Human-readable Manglik dosha analysis with Mars house placement
+  /// The Manglik reading, present or absent: Mars, its house and grade named once, then what tradition reads in that house, written for this birth
   String get description => read(json, 'description', asString);
 
   /// Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
   List<String>? get exceptions =>
       readOrNull(json, 'exceptions', listOf(asString));
 
-  /// Traditional Vedic remedies for Manglik dosha mitigation based on severity level
+  /// Practices tradition names for Manglik dosha, one sentence each: 4 for Mild, 5 for Moderate and Severe
   List<String>? get remedies => readOrNull(json, 'remedies', listOf(asString));
 
   /// Manglik dosha effects on marriage, personality, and relationships
@@ -32359,16 +32389,16 @@ extension type ManglikResponse.fromJson(Map<String, Object?> json)
 /// Manglik dosha effects on marriage, personality, and relationships
 extension type ManglikResponseEffects.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Impact of Manglik dosha on marriage and marital harmony
+  /// How tradition reads married life with Mars in this house, one sentence
   String get marriage => read(json, 'marriage', asString);
 
-  /// Influence on temperament and behavioral traits
+  /// The temperament this Mars house brings, one sentence
   String get personality => read(json, 'personality', asString);
 
-  /// Age-related intensity and Mars maturity effects
+  /// The traditional easing at age 28, read for this house: ahead of you before the 28th birthday, already applying from it, one sentence
   String get timing => read(json, 'timing', asString);
 
-  /// Impact on interpersonal and spousal relationships
+  /// How this Mars house shows with friends, family and colleagues, one sentence
   String get relationships => read(json, 'relationships', asString);
 }
 
@@ -33480,7 +33510,7 @@ extension type ProgressionsResponse.fromJson(Map<String, Object?> json)
   ProgressionsResponseMidheaven get midheaven =>
       read(json, 'midheaven', model(ProgressionsResponseMidheaven.fromJson));
 
-  /// Short overview of the progressed chart led by the progressed Sun and Moon. Localized to the requested language.
+  /// The whole progressed reading for the target date, in the requested language: the progressed Sun and Moon signs, the progressed lunation phase (eight phases of the Sun to Moon angle), the bodies that changed sign since birth, the month the progressed Moon next changes sign, and one invitation.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -33568,7 +33598,7 @@ extension type ProgressionsResponsePlanetsItem.fromJson(
   /// Whether the body is retrograde at the progressed instant, true when the daily speed is negative.
   bool get isRetrograde => read(json, 'isRetrograde', asBool);
 
-  /// Plain language meaning of this progressed body in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+  /// Reading of this progressed body in its sign for the target date, in the requested language: what the placement emphasizes, then when they hold whether it left its natal sign or went back into the one before it, whether it turned retrograde or direct since birth, and the natal house area it works through (Sun to Mars).
   String get interpretation => read(json, 'interpretation', asString);
 }
 
@@ -33890,10 +33920,10 @@ extension type SadhesatiResponse.fromJson(Map<String, Object?> json)
   /// Current Sadhesati phase: Rising (12th house), Peak (1st house), or Setting (2nd house)
   String? get type => readOrNull(json, 'type', asString);
 
-  /// Human-readable Sadhesati analysis with current Saturn transit phase relative to natal Moon
+  /// The Sade Sati reading: the phase and natal Moon sign named once, then the phase and the Moon sign read for this birth; when absent, the sign Saturn holds counted from the Moon
   String get description => read(json, 'description', asString);
 
-  /// Traditional Vedic remedies for Shani Sade Sati including Shani mantras, donations, and worship
+  /// Eight practices tradition names for Shani Sade Sati, one sentence each: Shani mantras and hymns, giving, service and steady routine
   List<String>? get remedies => readOrNull(json, 'remedies', listOf(asString));
 
   /// Sadhesati effects by transit phase with general and phase-specific impacts
@@ -33904,7 +33934,7 @@ extension type SadhesatiResponse.fromJson(Map<String, Object?> json)
 /// Sadhesati effects by transit phase with general and phase-specific impacts
 extension type SadhesatiResponseEffects.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Overall impact of Saturn transit during Sade Sati period
+  /// How the natal Moon sign meets the whole Sade Sati period, one sentence
   String get general => read(json, 'general', asString);
 
   /// Phase-specific effects for the current Sadhesati stage (Rising/Peak/Setting)
@@ -34230,7 +34260,7 @@ extension type SolarArcResponse.fromJson(Map<String, Object?> json)
   /// The solar arc in degrees: the secondary-progressed Sun longitude minus the natal Sun longitude. Approximately one degree per year of life. Every natal point is advanced by exactly this arc.
   num get solarArc => read(json, 'solarArc', asNum);
 
-  /// Short overview of the directed chart for previews and report intros. Localized to the requested language.
+  /// The whole solar arc reading for the target date, in the requested language: the arc, up to two directed points within one degree of a conjunction, opposition or square to a natal point (about a year of timing), and one invitation.
   String get summary => read(json, 'summary', asString);
 
   /// Every natal point advanced by the solar arc: the planets and bodies in canonical order first, then the Ascendant and the Midheaven.
@@ -34280,7 +34310,7 @@ extension type SolarArcResponseDirectedItem.fromJson(Map<String, Object?> json)
   /// Degree of the directed point within its zodiac sign (0 to 29.999).
   num get degree => read(json, 'degree', asNum);
 
-  /// Plain language meaning of this directed point, suitable for chart reports and AI agents. Localized to the requested language.
+  /// Reading of this directed point in its sign for the target date, in the requested language, and the natal point it meets when it forms one of the contacts the summary names.
   String get interpretation => read(json, 'interpretation', asString);
 }
 
