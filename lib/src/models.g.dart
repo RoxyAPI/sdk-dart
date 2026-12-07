@@ -1708,7 +1708,7 @@ extension type BirthChartResponseInterpretation.fromJson(
   /// The chart thesis in two sentences: how the Lagna (ascendant) rashi and the Moon rashi relate, the two placements a Vedic reading opens on, then where the Lagna lord sits.
   String get summary => read(json, 'summary', asString);
 
-  /// The whole-chart reading in three paragraphs separated by a blank line: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha.
+  /// The whole-chart reading in three paragraphs: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
@@ -2452,7 +2452,7 @@ extension type CalculateAnnualForecastResponse.fromJson(
     model(CalculateAnnualForecastResponseBranchTenGod.fromJson),
   );
 
-  /// How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, and none means the two branches form no structural relation at all. Always English, whatever the lang parameter says.
+  /// How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
   String get yearBranchRelation => read(json, 'yearBranchRelation', asString);
 
   /// True when the year returns the birth animal, which is exactly the case where yearBranchRelation is same. Surfaced as its own boolean because it is the one relation most consumers render on its own.
@@ -2470,7 +2470,7 @@ extension type CalculateAnnualForecastResponse.fromJson(
         listOf(model(CalculateAnnualForecastResponseInteractionsItem.fromJson)),
       );
 
-  /// One-paragraph reading of what the year asks of this chart.
+  /// The year read in the second person against this chart: the Ten God of the annual stem and what it asks, the Ten God of the annual branch, how the annual animal stands to the birth year animal, and the natal pillars the year meets, each named by its life area. One person reads the same text for one year on every call.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -3297,7 +3297,7 @@ extension type CalculateBaziCompatibilityResponse.fromJson(
   /// How many of the interactions break between them.
   num get challengingCount => read(json, 'challengingCount', asNum);
 
-  /// One-paragraph reading of the balance between binding and breaking interactions.
+  /// The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -5492,7 +5492,7 @@ extension type CalculateDayMasterStrengthResponse.fromJson(
         ),
       );
 
-  /// One-paragraph reading composed from the verdict, the seasonal state, and the rooting finding.
+  /// The strength reading in the second person, written for this chart: the Day Master and its verdict, what the birth season means for carrying energy, the rooting finding, and the favourable elements read as balance, or the centred chart when the verdict is balanced. One person reads the same text on every call.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -5570,6 +5570,9 @@ extension type CalculateDayMasterStrengthResponseFactorsItem.fromJson(
   /// Display name of the factor. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
   String get name => read(json, 'name', asString);
 
+  /// Factor name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
+  String? get nameLocalized => readOrNull(json, 'nameLocalized', asString);
+
   /// The factor named in hanzi. Identical under every lang.
   String get chinese => read(json, 'chinese', asString);
 
@@ -5579,7 +5582,7 @@ extension type CalculateDayMasterStrengthResponseFactorsItem.fromJson(
   /// Points this factor contributed to the composite score, positive for support and negative for drain. The three contributions sum to score, so a caller who weights the factors differently can rebuild its own total from the same findings.
   num get contribution => read(json, 'contribution', asNum);
 
-  /// What the factor actually found in this chart, in one clause.
+  /// What the factor actually found in this chart, in one clause, with the element names in the requested language.
   String get detail => read(json, 'detail', asString);
 }
 
@@ -6692,7 +6695,7 @@ extension type CalculateLuckPillarsResponse.fromJson(Map<String, Object?> json)
         listOf(model(CalculateLuckPillarsResponseAnnualPillarsItem.fromJson)),
       );
 
-  /// One-paragraph reading of the sequence direction and its start.
+  /// The luck reading in the second person, written for this chart: the direction and the age the sequence starts, the decade annualFromYear falls in when it is sent (else the first decade) with its Ten God and family, the next change of family after it, and one invitation. One person reads the same text on every call.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -6716,7 +6719,7 @@ extension type CalculateLuckPillarsResponseAnnualPillarsItem.fromJson(
     model(CalculateLuckPillarsResponseAnnualPillarsItemTenGod.fromJson),
   );
 
-  /// Which returned luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone.
+  /// Which luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone. An index above the returned count names a later decade that was not requested.
   num get luckPillarIndex => read(json, 'luckPillarIndex', asNum);
 }
 
@@ -8828,7 +8831,7 @@ extension type CalculateSynastryResponseInterpretation.fromJson(
   /// The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
   String get summary => read(json, 'summary', asString);
 
-  /// A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+  /// A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
@@ -9304,7 +9307,7 @@ extension type CalculateTransitAspectsResponseInterpretation.fromJson(
   /// The leading transit of the moment in one or two sentences.
   String get summary => read(json, 'summary', asString);
 
-  /// The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies.
+  /// The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
@@ -10107,7 +10110,7 @@ extension type CardReversed.fromJson(Map<String, Object?> json)
   /// Key themes and concepts for this card in the given orientation (upright or reversed). Used for quick tarot reference and divination summaries.
   List<String> get keywords => read(json, 'keywords', listOf(asString));
 
-  /// Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+  /// Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get description => read(json, 'description', asString);
 
   /// Love and relationship interpretation for this orientation. Covers romantic partnerships, dating, emotional connections, and matters of the heart.
@@ -10132,7 +10135,7 @@ extension type CardUpright.fromJson(Map<String, Object?> json)
   /// Key themes and concepts for this card in the given orientation (upright or reversed). Used for quick tarot reference and divination summaries.
   List<String> get keywords => read(json, 'keywords', listOf(asString));
 
-  /// Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+  /// Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get description => read(json, 'description', asString);
 
   /// Love and relationship interpretation for this orientation. Covers romantic partnerships, dating, emotional connections, and matters of the heart.
@@ -10564,7 +10567,7 @@ extension type CastYesNoResponse.fromJson(Map<String, Object?> json)
   CastYesNoResponseCard get card =>
       read(json, 'card', model(CastYesNoResponseCard.fromJson));
 
-  /// Contextual narrative explaining why this card answers the question with this result. Connects card meaning, orientation, and arcana strength into actionable guidance.
+  /// Contextual narrative explaining why this card answers the question with this result, followed by the full card meaning. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get interpretation => read(json, 'interpretation', asString);
 }
 
@@ -11206,7 +11209,7 @@ extension type DrawnCard.fromJson(Map<String, Object?> json) implements Object {
   /// Key themes and concepts associated with this card in its current orientation (upright or reversed).
   List<String> get keywords => read(json, 'keywords', listOf(asString));
 
-  /// Full interpretation of this card in its current orientation, providing detailed divination guidance.
+  /// Full interpretation of this card in its current orientation, providing detailed divination guidance. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get meaning => read(json, 'meaning', asString);
 
   /// Love and relationship interpretation for the drawn orientation. Covers romantic partnerships, dating, emotional connections, and matters of the heart.
@@ -12967,7 +12970,7 @@ extension type GenerateBodygraphResponseInterpretation.fromJson(
   /// The whole chart in two sentences: your type and inner authority as one decision rule, then the role your profile plays.
   String get summary => read(json, 'summary', asString);
 
-  /// The whole-chart reading in two paragraphs separated by a blank line: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross.
+  /// The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
@@ -18656,7 +18659,7 @@ extension type GetCurrentDashaResponseInterpretation.fromJson(
   /// Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
   String get summary => read(json, 'summary', asString);
 
-  /// Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+  /// Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
@@ -19239,7 +19242,7 @@ extension type GetCurrentMoonPhaseResponseInterpretation.fromJson(
   /// One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
   String get summary => read(json, 'summary', asString);
 
-  /// Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+  /// Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
@@ -19675,7 +19678,7 @@ extension type GetDailyCardResponse.fromJson(Map<String, Object?> json)
   /// `card`
   DrawnCard get card => read(json, 'card', model(DrawnCard.fromJson));
 
-  /// Concise daily tarot message summarizing the card, its orientation, key themes, and brief guidance for the day.
+  /// The daily tarot message: the date, the card and its orientation, its key themes, and the full card meaning, ready to print as the reading of the day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get dailyMessage => read(json, 'dailyMessage', asString);
 }
 
@@ -19722,7 +19725,7 @@ extension type GetDailyDreamSymbolResponse.fromJson(Map<String, Object?> json)
   GetDailyDreamSymbolResponseSymbol get symbol =>
       read(json, 'symbol', model(GetDailyDreamSymbolResponseSymbol.fromJson));
 
-  /// Concise daily message summarizing the dream symbol and its key themes for quick reflection.
+  /// The daily dream message: the date, the symbol and its full meaning, ready to print as the reflection of the day.
   String get dailyMessage => read(json, 'dailyMessage', asString);
 }
 
@@ -19755,7 +19758,7 @@ extension type GetDailyHexagramResponse.fromJson(Map<String, Object?> json)
   GetDailyHexagramResponseHexagram get hexagram =>
       read(json, 'hexagram', model(GetDailyHexagramResponseHexagram.fromJson));
 
-  /// Concise daily message summarizing the hexagram guidance
+  /// The daily I Ching message: the date, the hexagram in English and Chinese, and its full practical advice, ready to print as the guidance of the day.
   String get dailyMessage => read(json, 'dailyMessage', asString);
 }
 
@@ -19845,7 +19848,7 @@ extension type GetDailyHoroscopeResponse.fromJson(Map<String, Object?> json)
   /// The single actionable takeaway of the period. It opens on the event of the day that most reaches travel, belief, conversation and daily learning, or on a quiet day a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text.
   String get advice => read(json, 'advice', asString);
 
-  /// The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+  /// The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
   String get column => read(json, 'column', asString);
 
   /// The topic this reading is mainly about: love, career, finance or health when the lead event falls in that life area, overview for a bigger-picture period. A machine value, canonical English in every language, so a client can route its own content on it (a related article, a product, a call to action) without parsing the prose; the topic field it names reads the same lead the column opens on.
@@ -20240,16 +20243,16 @@ extension type GetDailyZodiacReadingResponse.fromJson(Map<String, Object?> json)
   /// Overall energy for this sign on this day, 1 to 10. Derived from the branch relation plus how the day phase treats the sign phase on the generating and controlling cycles, so a favourable relation in a draining phase lands lower than a favourable relation in a supporting one. Built for content widgets and visual indicators.
   num get energyRating => read(json, 'energyRating', asNum);
 
-  /// What the day does to this sign, from the branch relation and the phase of the day stem.
+  /// The daily reading in the second person: how the day feels under its branch relation to this sign, the day animal and stem phase with the relation named, how the stem phase and its polarity stand to the phase of the sign, and what that brings forward in you. The same sign reads the same text all day, and no sentence repeats within a week.
   String get overview => read(json, 'overview', asString);
 
-  /// Relationship guidance for the day, specific to the branch relation.
+  /// Closeness on a day of this branch relation, written for any reader: no partner assumed.
   String get love => read(json, 'love', asString);
 
-  /// Work guidance for the day. Clash and harm days carry the traditional cautions about signings and launches.
+  /// Work on the day, from what the day stem is to the sign: its phase and polarity against the phase of the sign, so two days of one phase read differently.
   String get career => read(json, 'career', asString);
 
-  /// The one thing worth doing differently today, drawn from the relation and from this sign own habitual weak point.
+  /// One invitation for the day, drawn from the branch relation.
   String get advice => read(json, 'advice', asString);
 
   /// The sexagenary year this date falls in, resolved on the LUNAR NEW YEAR rule to match the folk zodiac this route family answers. The Four Pillars routes use the classical Li Chun rule and can name a different year for dates in early February.
@@ -20314,7 +20317,7 @@ extension type GetDailyZodiacReadingResponseDayPillar.fromJson(
   /// The animal the day branch carries, which the tradition calls the day animal. This is what the requested sign is being read against.
   String get animal => read(json, 'animal', asString);
 
-  /// Five Element phase of the day Heavenly Stem. Together with the sign own phase this sets the energy rating, through the classical generating and controlling cycles.
+  /// Five Element phase of the day Heavenly Stem. Together with the phase of the sign this sets the energy rating, through the classical generating and controlling cycles.
   String get element => read(json, 'element', asString);
 }
 
@@ -20335,7 +20338,7 @@ extension type GetDailyZodiacReadingResponseYear.fromJson(
   /// How the year branch stands to the requested sign, from the same six-value vocabulary as the daily relationship. This is the slower background the day sits inside.
   String get relationship => read(json, 'relationship', asString);
 
-  /// One line on the year relationship, or on the Ben Ming Nian year when the year animal matches the sign.
+  /// One line naming the year animal and how it stands to the sign, or the Ben Ming Nian year when the year animal matches the sign.
   String get note => read(json, 'note', asString);
 }
 
@@ -20660,7 +20663,7 @@ extension type GetDetailedPanchangResponseInterpretation.fromJson(
   /// The day theme in one line, from the tithi.
   String get summary => read(json, 'summary', asString);
 
-  /// The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+  /// The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
@@ -23056,7 +23059,7 @@ extension type GetMonthlyHoroscopeResponse.fromJson(Map<String, Object?> json)
   /// The single actionable takeaway of the period. It opens on the event of the month that most reaches travel, belief, conversation and daily learning, or on a quiet month a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text.
   String get advice => read(json, 'advice', asString);
 
-  /// The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+  /// The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
   String get column => read(json, 'column', asString);
 
   /// The topic this reading is mainly about: love, career, finance or health when the lead event falls in that life area, overview for a bigger-picture period. A machine value, canonical English in every language, so a client can route its own content on it (a related article, a product, a call to action) without parsing the prose; the topic field it names reads the same lead the column opens on.
@@ -26755,7 +26758,7 @@ extension type GetWeeklyHoroscopeResponse.fromJson(Map<String, Object?> json)
   /// The single actionable takeaway of the period. It opens on the event of the week that most reaches travel, belief, conversation and daily learning, or on a quiet week a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text.
   String get advice => read(json, 'advice', asString);
 
-  /// The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+  /// The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
   String get column => read(json, 'column', asString);
 
   /// The topic this reading is mainly about: love, career, finance or health when the lead event falls in that life area, overview for a bigger-picture period. A machine value, canonical English in every language, so a client can route its own content on it (a related article, a product, a call to action) without parsing the prose; the topic field it names reads the same lead the column opens on.
@@ -26900,7 +26903,7 @@ extension type GetYearlyHoroscopeResponse.fromJson(Map<String, Object?> json)
   /// The single actionable takeaway of the period. It opens on the event of the year that most reaches travel, belief, conversation and daily learning, or on a quiet year a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text.
   String get advice => read(json, 'advice', asString);
 
-  /// The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+  /// The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
   String get column => read(json, 'column', asString);
 
   /// The topic this reading is mainly about: love, career, finance or health when the lead event falls in that life area, overview for a bigger-picture period. A machine value, canonical English in every language, so a client can route its own content on it (a related article, a product, a call to action) without parsing the prose; the topic field it names reads the same lead the column opens on.
@@ -27481,7 +27484,7 @@ extension type GetZodiacCompatibilityResponse.fromJson(
   String? get sharedElementLocalized =>
       readOrNull(json, 'sharedElementLocalized', asString);
 
-  /// Composed reading of the pair. The branch relation supplies the shape and the two temperaments supply the substance, so the reading is specific to this pair without being authored for it.
+  /// The pair read in the second person to the first sign: the branch relation, the combined phase for a trine, and what each sign brings. Swapping the signs reads another text; the same pair reads the same text on every call.
   String get summary => read(json, 'summary', asString);
 
   /// What the pair has going for it, drawn from what each sign does well. Favourable relations contribute from both signs; the rest from the first.
@@ -27490,7 +27493,7 @@ extension type GetZodiacCompatibilityResponse.fromJson(
   /// Where the pair is most likely to grind, drawn from each sign own weaknesses. Difficult relations contribute from both signs; the rest from the first.
   List<String> get frictions => read(json, 'frictions', listOf(asString));
 
-  /// The one thing worth doing differently, specific to this relation rather than generic relationship guidance.
+  /// One invitation for the pair, specific to the branch relation rather than generic relationship guidance.
   String get advice => read(json, 'advice', asString);
 }
 
@@ -32782,7 +32785,7 @@ extension type NatalChartResponseInterpretation.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression.
+  /// Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get opening => read(json, 'opening', asString);
 
   /// Relationships chapter connecting the seventh-house ruler and occupants with the Venus-Mars relationship.
@@ -34508,7 +34511,7 @@ extension type TransitsResponseInterpretation.fromJson(
   /// The leading transit of the moment in one or two sentences.
   String get summary => read(json, 'summary', asString);
 
-  /// The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found.
+  /// The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
   String get detailed => read(json, 'detailed', asString);
 }
 
