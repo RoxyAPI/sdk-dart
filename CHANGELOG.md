@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.16
+
+- Regenerated from the latest API specification.
+
 ## 1.1.15
 
 - Regenerated from the latest API specification.

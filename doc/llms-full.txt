@@ -466,15 +466,15 @@ final result = await roxy.humanDesign.generateBodygraph(date: '1990-07-15', time
 
 // Calculate Human Design connection chart - Two-person composite bodygraph compatibility
 final result = await roxy.humanDesign.calculateConnection(personA: CalculateConnectionRequestPersonA(date: '1990-07-15', time: '13:00:00', timezone: NumOrString.string('America/New_York'), latitude: 0, longitude: 0, nodeType: NodeType.true$), personB: CalculateConnectionRequestPersonB(date: '1990-07-15', time: '13:00:00', timezone: NumOrString.string('America/New_York'), latitude: 0, longitude: 0, nodeType: NodeType.true$));
-// Returns CalculateConnectionResponse: personAGates List<int>?, personBGates List<int>?, totalChannels num, channels List<CalculateConnectionResponseChannelsItem>, centers List<CalculateConnectionResponseCentersItem>, combinedDefinition String, combinedDefinitionLocalized String?, summary CalculateConnectionResponseSummary
+// Returns CalculateConnectionResponse: interpretation CalculateConnectionResponseInterpretation, personAGates List<int>?, personBGates List<int>?, totalChannels num, channels List<CalculateConnectionResponseChannelsItem>, centers List<CalculateConnectionResponseCentersItem>, combinedDefinition String, combinedDefinitionLocalized String?, summary CalculateConnectionResponseSummary
 
 // Calculate Human Design Penta - Small-group BG5 operating system for three to five people
 final result = await roxy.humanDesign.calculatePenta(members: []);
-// Returns CalculatePentaResponse: memberCount num, channels List<CalculatePentaResponseChannelsItem>, gates List<CalculatePentaResponseGatesItem>, summary CalculatePentaResponseSummary
+// Returns CalculatePentaResponse: interpretation CalculatePentaResponseInterpretation, memberCount num, channels List<CalculatePentaResponseChannelsItem>, gates List<CalculatePentaResponseGatesItem>, summary CalculatePentaResponseSummary
 
 // Generate Human Design transit overlay - Current planetary activations on a natal bodygraph
 final result = await roxy.humanDesign.generateTransit(birthData: GenerateTransitRequestBirthData(date: '1990-07-15', time: '13:00:00', timezone: NumOrString.string('America/New_York'), latitude: 0, longitude: 0, nodeType: NodeType.true$), date: '2026-05-23', time: '12:00:00');
-// Returns GenerateTransitResponse: date String, time String, timezone num, activations List<GenerateTransitResponseActivationsItem>, completedChannels List<GenerateTransitResponseCompletedChannelsItem>, temporaryCenters List<GenerateTransitResponseTemporaryCentersItem>, summary String
+// Returns GenerateTransitResponse: interpretation GenerateTransitResponseInterpretation, date String, time String, timezone num, activations List<GenerateTransitResponseActivationsItem>, completedChannels List<GenerateTransitResponseCompletedChannelsItem>, temporaryCenters List<GenerateTransitResponseTemporaryCentersItem>, summary String
 
 // Calculate Human Design type, authority and profile
 final result = await roxy.humanDesign.calculateType(date: '1990-07-15', time: '13:00:00', timezone: NumOrString.string('America/New_York'), latitude: 0, longitude: 0, nodeType: NodeType.true$);
@@ -506,7 +506,7 @@ final result = await roxy.humanDesign.calculateProfile(date: '1990-07-15', time:
 
 // Calculate Human Design Variables - The four arrows and Color, Tone, Base substructure
 final result = await roxy.humanDesign.calculateVariables(date: '1990-07-15', time: '13:00:00', timezone: NumOrString.string('America/New_York'), latitude: 0, longitude: 0, nodeType: NodeType.true$);
-// Returns CalculateVariablesResponse: arrows List<CalculateVariablesResponseArrowsItem>, confident bool, confidenceMarginDeg num, baseDescription String
+// Returns CalculateVariablesResponse: interpretation CalculateVariablesResponseInterpretation, arrows List<CalculateVariablesResponseArrowsItem>, confident bool, confidenceMarginDeg num, baseDescription String
 ```
 
 ---
