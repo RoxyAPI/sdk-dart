@@ -198,7 +198,7 @@ final result = await roxy.vedicAstrology.generateNavamsa(date: '1990-07-04', tim
 
 // Get divisional chart (Varga) - D2 to D60 Calculator
 final result = await roxy.vedicAstrology.generateDivisionalChart(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24, division: 10);
-// Returns DivisionalChartResponse: division DivisionalChartResponseDivision, frame DivisionalChartResponseFrame, chart DivisionalChartResponseChart, vargottama List<String>
+// Returns DivisionalChartResponse: interpretation DivisionalChartResponseInterpretation, division DivisionalChartResponseDivision, frame DivisionalChartResponseFrame, chart DivisionalChartResponseChart, vargottama List<String>
 
 // Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 final result = await roxy.vedicAstrology.calculateGunMilan(person1: CompatibilityRequestPerson1(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5)), person2: CompatibilityRequestPerson2(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5)), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24);
@@ -652,7 +652,7 @@ final result = await roxy.mesoamericanAstrology.calculateTzolkin(date: '2012-12-
 
 // Generate a Mayan chart - Tzolkin, Haab and Long Count calculator API
 final result = await roxy.mesoamericanAstrology.generateMayanChart(date: '2012-12-21', correlation: Correlation.gmt584283, yearBearerSystem: YearBearerSystem.classic);
-// Returns GenerateMayanChartResponse: date String, tzolkin GenerateMayanChartResponseTzolkin, haab GenerateMayanChartResponseHaab, longCount GenerateMayanChartResponseLongCount, calendarRound String, lordOfNight GenerateMayanChartResponseLordOfNight, yearBearer GenerateMayanChartResponseYearBearer, cross List<GenerateMayanChartResponseCrossItem>, summary String, conventions GenerateMayanChartResponseConventions
+// Returns GenerateMayanChartResponse: interpretation GenerateMayanChartResponseInterpretation, date String, tzolkin GenerateMayanChartResponseTzolkin, haab GenerateMayanChartResponseHaab, longCount GenerateMayanChartResponseLongCount, calendarRound String, lordOfNight GenerateMayanChartResponseLordOfNight, yearBearer GenerateMayanChartResponseYearBearer, cross List<GenerateMayanChartResponseCrossItem>, summary String, conventions GenerateMayanChartResponseConventions
 
 // Convert a Maya Long Count - Long Count calendar converter API
 final result = await roxy.mesoamericanAstrology.convertLongCount(date: '2012-12-21', longCount: '13.0.0.0.0', correlation: Correlation.gmt584283);
@@ -668,7 +668,7 @@ final result = await roxy.mesoamericanAstrology.getMonthlyTzolkinCalendar(year: 
 
 // Mayan nawal compatibility - Tzolkin pair analysis API
 final result = await roxy.mesoamericanAstrology.calculateMayanCompatibility(personA: CalculateMayanCompatibilityRequestPersonA(date: '2012-12-21'), personB: CalculateMayanCompatibilityRequestPersonB(date: '2012-12-21'), correlation: Correlation.gmt584283, directionScheme: DirectionScheme.madridCodex);
-// Returns CalculateMayanCompatibilityResponse: personA CalculateMayanCompatibilityResponsePersonA, personB CalculateMayanCompatibilityResponsePersonB, daysApart num, components List<CalculateMayanCompatibilityResponseComponentsItem>, score num, verdict String, summary String, conventions CalculateMayanCompatibilityResponseConventions
+// Returns CalculateMayanCompatibilityResponse: interpretation CalculateMayanCompatibilityResponseInterpretation, personA CalculateMayanCompatibilityResponsePersonA, personB CalculateMayanCompatibilityResponsePersonB, daysApart num, components List<CalculateMayanCompatibilityResponseComponentsItem>, score num, verdict String, summary String, conventions CalculateMayanCompatibilityResponseConventions
 
 // List the 20 Mayan day signs - Tzolkin nawal catalogue API
 final result = await roxy.mesoamericanAstrology.listMayanDaySigns(directionScheme: DirectionScheme.madridCodex, limit: 20, offset: 0);

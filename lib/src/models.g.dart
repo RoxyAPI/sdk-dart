@@ -7072,6 +7072,13 @@ extension type CalculateMayanCompatibilityResponse.fromJson(
   Map<String, Object?> json
 )
     implements Object {
+  /// A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed.
+  CalculateMayanCompatibilityResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(CalculateMayanCompatibilityResponseInterpretation.fromJson),
+  );
+
   /// The Tzolkin day the first person was born on.
   CalculateMayanCompatibilityResponsePersonA get personA => read(
     json,
@@ -7143,6 +7150,18 @@ extension type CalculateMayanCompatibilityResponseConventions.fromJson(
 
   /// The direction reading actually applied. The two readings sit one quarter turn apart, so a direction stored without this value is ambiguous.
   String get directionScheme => read(json, 'directionScheme', asString);
+}
+
+/// A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed.
+extension type CalculateMayanCompatibilityResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// The pair in a few sentences: both birth days by name, what each nawal brings to a close bond, and one line on the structural ties between the days, or on their absence.
+  String get summary => read(json, 'summary', asString);
+
+  /// The ties read one by one with what each names (the shared nawal, trecena, number, cross arm or world direction), or the open ground when none holds; then the pitch of the two numbers, the two trecena backdrops and a close. Written to person A as you, with person B as they; one pair reads one take in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+  String get detailed => read(json, 'detailed', asString);
 }
 
 /// The Tzolkin day the first person was born on.
@@ -11059,6 +11078,13 @@ extension type DashakootResponseVedha.fromJson(Map<String, Object?> json)
 
 extension type DivisionalChartResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// Reading of this divisional chart written for this birth: the life area of the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas. Every fact it names is in this response.
+  DivisionalChartResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(DivisionalChartResponseInterpretation.fromJson),
+  );
+
   /// Metadata about the selected divisional chart.
   DivisionalChartResponseDivision get division =>
       read(json, 'division', model(DivisionalChartResponseDivision.fromJson));
@@ -11229,6 +11255,18 @@ extension type DivisionalChartResponseFrame.fromJson(Map<String, Object?> json)
 
   /// Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
   num get ayanamsaDegrees => read(json, 'ayanamsaDegrees', asNum);
+}
+
+/// Reading of this divisional chart written for this birth: the life area of the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas. Every fact it names is in this response.
+extension type DivisionalChartResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// The division at a glance in two sentences: the life area this varga reads and the rashi on its Lagna (ascendant), then where the varga Lagna lord sits, by bhava.
+  String get summary => read(json, 'summary', asString);
+
+  /// The varga read in three paragraphs: how the Lagna rashi meets this life area and each graha on the Lagna; the Lagna lord by the element of its rashi, where that rashi and its bhava pull apart, and its dignity and Vargottama standing in one line; the natural significator (karaka) of the division, or in D2 the Sun and Moon halves, then the other grahas exalted, in own rashi, debilitated or Vargottama here and a bhava holding three or more grahas, closed on the strongest of those facts. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+  String get detailed => read(json, 'detailed', asString);
 }
 
 extension type DrawCardsResponse.fromJson(Map<String, Object?> json)
@@ -14596,6 +14634,13 @@ extension type GenerateMatchmakingReportResponse.fromJson(
 
 extension type GenerateMayanChartResponse.fromJson(Map<String, Object?> json)
     implements Object {
+  /// A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call.
+  GenerateMayanChartResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(GenerateMayanChartResponseInterpretation.fromJson),
+  );
+
   /// Echo of the date the chart was computed from, in proleptic Gregorian.
   String get date => read(json, 'date', asString);
 
@@ -14709,6 +14754,18 @@ extension type GenerateMayanChartResponseHaab.fromJson(
 
   /// Composed reading of the Haab date, which reads differently on the seating day of a period.
   String get reading => read(json, 'reading', asString);
+}
+
+/// A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call.
+extension type GenerateMayanChartResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// The birth day in a few sentences: the nawal by its Kʼicheʼ name, what it gives you, how its number sets the pitch, and one possibility to try.
+  String get summary => read(json, 'summary', asString);
+
+  /// The full reading: the gift and the blind spot of the nawal, the trecena and the day that opens it, the four arms of the cross around the birth day, the Haab date, the night lord, the Long Count and the year bearer under the requested school, then a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+  String get detailed => read(json, 'detailed', asString);
 }
 
 /// The linear day count from the mythological start of the era, written in five positions. Unlike the two round calendars this one never repeats, which is what lets an inscription name an absolute date.
@@ -32604,7 +32661,7 @@ extension type NakshatraResponse.fromJson(Map<String, Object?> json)
   /// Traditional symbol representing this nakshatra. Reflects its core nature and energy.
   String get symbol => read(json, 'symbol', asString);
 
-  /// Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra.
+  /// What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed).
   String get characteristics => read(json, 'characteristics', asString);
 
   /// Traditional Vedic remedies including mantras, gemstones, and rituals for this nakshatra.
@@ -32615,13 +32672,13 @@ extension type NakshatraResponse.fromJson(Map<String, Object?> json)
 /// Traditional Vedic remedies including mantras, gemstones, and rituals for this nakshatra.
 extension type NakshatraResponseRemedies.fromJson(Map<String, Object?> json)
     implements Object {
-  /// Recommended mantras for this nakshatra to enhance positive qualities.
+  /// The presiding deity to whom tradition addresses the mantras of this nakshatra.
   String get mantras => read(json, 'mantras', asString);
 
-  /// Recommended gemstones aligned with the ruling planet of this nakshatra.
+  /// The navaratna gem of the graha that rules this nakshatra.
   String get gemstones => read(json, 'gemstones', asString);
 
-  /// Spiritual practices and daily rituals beneficial for natives of this nakshatra.
+  /// What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class.
   String get rituals => read(json, 'rituals', asString);
 }
 
@@ -33704,7 +33761,7 @@ extension type RashiResponse.fromJson(Map<String, Object?> json)
   /// Aditya (solar deity) governing this rashi in Vedic tradition.
   String get energy => read(json, 'energy', asString);
 
-  /// Key personality traits and behavioral tendencies of natives born under this rashi.
+  /// What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts.
   String get characteristics => read(json, 'characteristics', asString);
 }
 
