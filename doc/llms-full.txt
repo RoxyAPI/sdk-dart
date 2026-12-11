@@ -71,8 +71,8 @@ final result = await roxy.astrology.calculateHouses(date: '1990-07-15', time: '1
 // Returns HousesResponse: date String, time String, latitude num, longitude num, timezone num, houseSystem String, ascendant HousesResponseAscendant, midheaven HousesResponseMidheaven, houses List<HousesResponseHousesItem>, comparison Map<String, HousesResponseComparisonValue>?
 
 // Calculate planetary aspects - Aspect finder for any date and time
-final result = await roxy.astrology.calculateAspects(date: '1990-07-15', time: '14:30:00', timezone: NumOrString.string('America/New_York'), planets: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'], aspectTypes: ['CONJUNCTION', 'OPPOSITION', 'TRINE', 'SQUARE']);
-// Returns AspectsResponse: date String, time String, timezone num, aspectsFound num, aspects List<AspectsResponseAspectsItem>, patterns List<AspectsResponsePatternsItem>?, summary AspectsResponseSummary
+final result = await roxy.astrology.calculateAspects(date: '1990-07-15', time: '14:30:00', timezone: NumOrString.string('America/New_York'), latitude: 40.7128, longitude: -74.006, planets: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'], aspectTypes: ['CONJUNCTION', 'OPPOSITION', 'TRINE', 'SQUARE']);
+// Returns AspectsResponse: date String, time String, timezone num, aspectsFound num, aspects List<AspectsResponseAspectsItem>, patterns List<AspectsResponsePatternsItem>?, summary AspectsResponseSummary, aspectsInterpretation AspectsResponseAspectsInterpretation
 
 // Monthly Aspects - Tropical aspect calendar for an entire month
 final result = await roxy.astrology.getMonthlyTropicalAspects(year: 2026, month: 3, timezone: NumOrString.string('America/New_York'), nodeType: NodeType.true$);
@@ -832,7 +832,7 @@ final result = await roxy.numerology.calculateNumCompatibility(person1: Calculat
 
 // Generate numerology chart - Complete numerology reading API
 final result = await roxy.numerology.generateNumerologyChart(fullName: 'John William Smith', year: 1990, month: 7, day: 15, currentYear: 2025, targetDate: '2026-10-28');
-// Returns GenerateNumerologyChartResponse: profile GenerateNumerologyChartResponseProfile, coreNumbers GenerateNumerologyChartResponseCoreNumbers, additionalInsights GenerateNumerologyChartResponseAdditionalInsights, birthDayProfile GenerateNumerologyChartResponseBirthDayProfile?, maturityStatus GenerateNumerologyChartResponseMaturityStatus, luckyAssociations GenerateNumerologyChartResponseLuckyAssociations?, summary String
+// Returns GenerateNumerologyChartResponse: profile GenerateNumerologyChartResponseProfile, coreNumbers GenerateNumerologyChartResponseCoreNumbers, additionalInsights GenerateNumerologyChartResponseAdditionalInsights, birthDayProfile GenerateNumerologyChartResponseBirthDayProfile?, maturityStatus GenerateNumerologyChartResponseMaturityStatus, luckyAssociations GenerateNumerologyChartResponseLuckyAssociations?, summary String, interpretation GenerateNumerologyChartResponseInterpretation
 
 // Get number meaning - Numerology number meanings API
 final result = await roxy.numerology.getNumberMeaning(number: '5');

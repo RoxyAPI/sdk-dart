@@ -67,6 +67,8 @@ Future<void> calls(Roxy roxy) async {
     date: '1990-07-15',
     time: '14:30:00',
     timezone: NumOrString.string('America/New_York'),
+    latitude: 40.7128,
+    longitude: -74.006,
     planets: ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars'],
     aspectTypes: ['CONJUNCTION', 'OPPOSITION', 'TRINE', 'SQUARE'],
   );

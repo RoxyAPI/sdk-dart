@@ -431,11 +431,13 @@ final class AstrologyApi {
 
   /// Calculate planetary aspects - Aspect finder for any date and time
   ///
-  /// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+  /// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
   ///
   /// - `date`: Date in YYYY-MM-DD format
   /// - `time`: Time in HH:MM:SS format (24-hour)
   /// - `timezone`: Timezone: an IANA name (e.g. "America/New_York", "Europe/London", or `cities[0].timezone` from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time.
+  /// - `latitude`: Optional birth latitude in decimal degrees (-90 to 90). Positions and aspects do not depend on it; send the latitude and longitude given to POST /astrology/natal-chart and every aspect reads exactly as that chart reads it.
+  /// - `longitude`: Optional birth longitude in decimal degrees (-180 to 180), sent with latitude so the aspect readings match the natal chart of the same birth.
   /// - `planets`: Optional: specific bodies to calculate aspects for (defaults to all 14: the 10 classical planets, the lunar nodes, Chiron, and Black Moon Lilith)
   /// - `aspectTypes`: Optional: specific aspect types to find (defaults to all 9)
   /// - `lang`: Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
@@ -445,6 +447,8 @@ final class AstrologyApi {
     required String date,
     required String time,
     required NumOrString timezone,
+    num? latitude,
+    num? longitude,
     List<String>? planets,
     List<String>? aspectTypes,
     Lang? lang,
@@ -457,6 +461,8 @@ final class AstrologyApi {
         'date': date,
         'time': time,
         'timezone': timezone,
+        'latitude': ?latitude,
+        'longitude': ?longitude,
         'planets': ?planets,
         'aspectTypes': ?aspectTypes,
       },
@@ -1162,7 +1168,7 @@ final class AstrologyApi {
 
   /// Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
   ///
-  /// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+  /// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
   ///
   /// - `date`: Birth date in YYYY-MM-DD format. Determines planetary positions for the specific calendar day.
   /// - `time`: Birth time in 24-hour HH:MM:SS format. Determines the Ascendant (rising sign) and house cusps. Use 12:00:00 if unknown.
@@ -1244,7 +1250,7 @@ final class AstrologyApi {
 
   /// Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
   ///
-  /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+  /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
   ///
   /// - `date`: Birth date in YYYY-MM-DD format. Determines planetary positions for the specific calendar day.
   /// - `time`: Birth time in 24-hour HH:MM:SS format. Determines the Ascendant (rising sign) and house cusps. Use 12:00:00 if unknown.
@@ -6021,7 +6027,7 @@ final class NumerologyApi {
 
   /// Calculate Personal Year - Personal Year number forecast API
   ///
-  /// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+  /// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
   ///
   /// - `month`: Birth month (1-12)
   /// - `day`: Birth day (1-31)
@@ -6069,7 +6075,7 @@ final class NumerologyApi {
 
   /// Generate numerology chart - Complete numerology reading API
   ///
-  /// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+  /// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
   ///
   /// - `fullName`: Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
   /// - `year`: Birth year between 100 and 2100. Supports historical figures like Einstein (1879) and Shakespeare (1564).

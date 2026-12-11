@@ -202,7 +202,7 @@ extension type ArabicLotsResponse.fromJson(Map<String, Object?> json)
   List<ArabicLotsResponseLotsItem> get lots =>
       read(json, 'lots', listOf(model(ArabicLotsResponseLotsItem.fromJson)));
 
-  /// Short overview of the lot set for previews and report intros.
+  /// Whole-chart reading of the lot set: the element the lots lean toward, then the lot in the first or tenth house, written for that birth. Localized to the requested language.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -250,7 +250,7 @@ extension type ArabicLotsResponseLotsItem.fromJson(Map<String, Object?> json)
   /// Human readable arc used for this chart, with the day or night term order already applied by sect.
   String get formula => read(json, 'formula', asString);
 
-  /// Plain language meaning of this lot in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+  /// One sentence reading this lot in its own sign and house, written for that birth: the same chart always reads the same text. Localized to the requested language.
   String get interpretation => read(json, 'interpretation', asString);
 }
 
@@ -549,6 +549,22 @@ extension type AspectsResponse.fromJson(Map<String, Object?> json)
   /// Aspect summary with counts by nature and type.
   AspectsResponseSummary get summary =>
       read(json, 'summary', model(AspectsResponseSummary.fromJson));
+
+  /// Whole-chart read of the aspect balance, the line POST /astrology/natal-chart prints for the same birth. Reads every aspect in the chart, whatever the planets and aspectTypes filters keep.
+  AspectsResponseAspectsInterpretation get aspectsInterpretation => read(
+    json,
+    'aspectsInterpretation',
+    model(AspectsResponseAspectsInterpretation.fromJson),
+  );
+}
+
+/// Whole-chart read of the aspect balance, the line POST /astrology/natal-chart prints for the same birth. Reads every aspect in the chart, whatever the planets and aspectTypes filters keep.
+extension type AspectsResponseAspectsInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Narrative summary of the overall aspect pattern in this chart.
+  String get summary => read(json, 'summary', asString);
 }
 
 extension type AspectsResponseAspectsItem.fromJson(Map<String, Object?> json)
@@ -585,8 +601,16 @@ extension type AspectsResponseAspectsItem.fromJson(Map<String, Object?> json)
   /// Aspect strength (0-100) based on orb tightness.
   num get strength => read(json, 'strength', asNum);
 
-  /// Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display.
+  /// Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display. Read aspectInterpretation for the sentence a reader sees.
   String get interpretation => read(json, 'interpretation', asString);
+
+  /// Narrative interpretation of this aspect for this chart. The reference description of the aspect TYPE is not repeated per row, use GET or POST /astrology/aspects for that card.
+  AspectsResponseAspectsItemAspectInterpretation get aspectInterpretation =>
+      read(
+        json,
+        'aspectInterpretation',
+        model(AspectsResponseAspectsItemAspectInterpretation.fromJson),
+      );
 
   /// Aspect meaning with keywords, description, and nature classification.
   AspectsResponseAspectsItemMeaning? get meaning => readOrNull(
@@ -594,6 +618,18 @@ extension type AspectsResponseAspectsItem.fromJson(Map<String, Object?> json)
     'meaning',
     model(AspectsResponseAspectsItemMeaning.fromJson),
   );
+}
+
+/// Narrative interpretation of this aspect for this chart. The reference description of the aspect TYPE is not repeated per row, use GET or POST /astrology/aspects for that card.
+extension type AspectsResponseAspectsItemAspectInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// Short read of THIS pair of bodies as the aspect joins them in this chart. Type, orb, strength and motion stay in the fields beside it. Translated in place, so it arrives in the requested language.
+  String get summary => read(json, 'summary', asString);
+
+  /// Themes this aspect activates between the two bodies. Translated in place, so they arrive in the requested language.
+  List<String> get keywords => read(json, 'keywords', listOf(asString));
 }
 
 /// Aspect meaning with keywords, description, and nature classification.
@@ -702,7 +738,7 @@ extension type AsteroidsResponse.fromJson(Map<String, Object?> json)
     listOf(model(AsteroidsResponseAsteroidsItem.fromJson)),
   );
 
-  /// Short overview of the asteroid set for previews and report intros.
+  /// The whole asteroid reading in the requested language, ahead of the four: the element two or more of them share, and the asteroid in the first or tenth house when one is.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -737,7 +773,7 @@ extension type AsteroidsResponseAsteroidsItem.fromJson(
   /// Whether the asteroid appears to move backward from Earth, true when the daily speed is negative.
   bool get isRetrograde => read(json, 'isRetrograde', asBool);
 
-  /// Plain language meaning of this asteroid in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+  /// Reading of this asteroid in its sign and natal house, one sentence in the requested language: how its theme works in that sign and where in life it plays out. Two births with the asteroid in the same sign and house rarely read the same words.
   String get interpretation => read(json, 'interpretation', asString);
 }
 
@@ -4395,7 +4431,7 @@ extension type CalculateBusinessNameResponse.fromJson(Map<String, Object?> json)
   /// Industries the business root favors.
   List<String> get industries => read(json, 'industries', listOf(asString));
 
-  /// Plain-language guidance for using this number as a brand.
+  /// A conditional note on the kind of offer the root suits, read with the compound beside it.
   String get guidance => read(json, 'guidance', asString);
 
   /// Chaldean letter breakdown of the business name.
@@ -4409,7 +4445,7 @@ extension type CalculateBusinessNameResponse.fromJson(Map<String, Object?> json)
         model(CalculateBusinessNameResponseCompoundMeaning.fromJson),
       );
 
-  /// One-line plain-language verdict for the business name.
+  /// The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -5773,7 +5809,7 @@ extension type CalculateDualResponse.fromJson(Map<String, Object?> json)
   /// True when both systems reduce to the same single-digit energy (Pythagorean number reduced to one digit equals the Chaldean root). Agreement is read as a name whose vibrations are in harmony.
   bool get agreement => read(json, 'agreement', asBool);
 
-  /// Plain-language comparison of the two systems for this name.
+  /// What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers.
   String get note => read(json, 'note', asString);
 }
 
@@ -7493,13 +7529,13 @@ extension type CalculateNumCompatibilityResponse.fromJson(
     model(CalculateNumCompatibilityResponseSoulUrge.fromJson),
   );
 
-  /// Key relationship strengths
+  /// What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge.
   List<String> get strengths => read(json, 'strengths', listOf(asString));
 
-  /// Potential relationship challenges
+  /// Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair.
   List<String> get challenges => read(json, 'challenges', listOf(asString));
 
-  /// Practical relationship advice
+  /// The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close.
   String get advice => read(json, 'advice', asString);
 }
 
@@ -7813,7 +7849,7 @@ extension type CalculatePersonalYearResponse.fromJson(Map<String, Object?> json)
   /// Main theme of the year
   String get theme => read(json, 'theme', asString);
 
-  /// Detailed year forecast (200-300 words)
+  /// The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year.
   String get forecast => read(json, 'forecast', asString);
 
   /// Key opportunities in this year
@@ -7823,7 +7859,7 @@ extension type CalculatePersonalYearResponse.fromJson(Map<String, Object?> json)
   /// Challenges to navigate
   List<String> get challenges => read(json, 'challenges', listOf(asString));
 
-  /// Practical guidance for navigating the year
+  /// An invitation for the year, offered as a possibility and tied to the Birth Day.
   String get advice => read(json, 'advice', asString);
 }
 
@@ -10765,7 +10801,7 @@ extension type CheckKarmicDebtResponse.fromJson(Map<String, Object?> json)
     listOf(model(CheckKarmicDebtResponseMeaningsItem.fromJson)),
   );
 
-  /// Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found.
+  /// A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text.
   String get message => read(json, 'message', asString);
 }
 
@@ -11736,7 +11772,7 @@ extension type FixedStarsResponse.fromJson(Map<String, Object?> json)
     listOf(model(FixedStarsResponseConjunctionsItem.fromJson)),
   );
 
-  /// Short overview of the fixed-star report for previews and report intros: the number of conjunctions inside the orb and the tightest one found, or a plain statement that no star touches the chart. Localized to the requested language.
+  /// The whole fixed-star reading in the requested language, ahead of the contacts: how many fall inside the orb and the tightest one, or, when none does, the nearest star and how far it sits.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -11777,7 +11813,7 @@ extension type FixedStarsResponseConjunctionsItem.fromJson(
   /// Angular separation in degrees between the star and the natal point.
   num get orb => read(json, 'orb', asNum);
 
-  /// Plain language meaning of this star contact, blending the star traditional nature with the chart point. Localized to the requested language.
+  /// Reading of this star contact, one sentence in the requested language: the star and its planetary nature as Ptolemy or Vivian Robson gives it, what the star brings, and what the touched planet or angle carries. Two births with the same star on the same point rarely read the same words.
   String get interpretation => read(json, 'interpretation', asString);
 }
 
@@ -15237,6 +15273,13 @@ extension type GenerateNumerologyChartResponse.fromJson(
 
   /// AI-ready holistic summary weaving all core numbers, karmic insights, and yearly forecast into a cohesive narrative. Ideal for generating personalized reports, chatbot responses, or one-page numerology overviews.
   String get summary => read(json, 'summary', asString);
+
+  /// A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text.
+  GenerateNumerologyChartResponseInterpretation get interpretation => read(
+    json,
+    'interpretation',
+    model(GenerateNumerologyChartResponseInterpretation.fromJson),
+  );
 }
 
 /// Additional numerology insights: karmic analysis, yearly/monthly forecasts, pinnacles, challenges, hidden passion, subconscious self, and name letter analysis.
@@ -15580,7 +15623,7 @@ extension type GenerateNumerologyChartResponseAdditionalInsightsPersonalYear.fro
   /// Central theme and energy defining this Personal Year. Provides a one-line summary of the dominant vibration influencing all areas of life.
   String get theme => read(json, 'theme', asString);
 
-  /// Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points.
+  /// The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint.
   String get forecast => read(json, 'forecast', asString);
 
   /// Key opportunities available during this Personal Year. Each entry identifies a specific area of life where conditions are favorable for growth and forward momentum.
@@ -15590,7 +15633,7 @@ extension type GenerateNumerologyChartResponseAdditionalInsightsPersonalYear.fro
   /// Potential challenges to navigate during this cycle. Each entry identifies a recurring theme or obstacle and how to work with the energy rather than against it.
   List<String> get challenges => read(json, 'challenges', listOf(asString));
 
-  /// Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy.
+  /// An invitation for the Personal Year, offered as a possibility and tied to the Birth Day.
   String get advice => read(json, 'advice', asString);
 
   /// Personal Month forecast for the calendar month of targetDate (the current UTC month when omitted), applied to the Personal Year above. With a currentYear other than the year of targetDate, it pairs that Personal Year with this month.
@@ -16118,6 +16161,18 @@ extension type GenerateNumerologyChartResponseCoreNumbersSoulUrgeMeaning.fromJso
 
   /// The spiritual hunger at your core. Explores what your soul is seeking in this lifetime and the contemplative practices that bring you closest to inner peace and alignment.
   String get spirituality => read(json, 'spirituality', asString);
+}
+
+/// A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text.
+extension type GenerateNumerologyChartResponseInterpretation.fromJson(
+  Map<String, Object?> json
+)
+    implements Object {
+  /// The reading in brief: the Life Path read with the Expression, then the Soul Urge against the Personality, in the language set by lang.
+  String get summary => read(json, 'summary', asString);
+
+  /// The full reading: the Life Path and Expression, the Birth Day and Maturity, any master numbers, karmic debts and karmic lessons, the Personal Year, and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+  String get detailed => read(json, 'detailed', asString);
 }
 
 /// Lucky associations based on Life Path number: colors, gemstones, day, element, planet, and compatibility.
@@ -29982,7 +30037,7 @@ extension type LilithResponse.fromJson(Map<String, Object?> json)
   List<LilithResponseLilithItem> get lilith =>
       read(json, 'lilith', listOf(model(LilithResponseLilithItem.fromJson)));
 
-  /// Short overview of both variants for previews and report intros.
+  /// Whole-chart lead for previews and report intros: what Black Moon Lilith stands for and where the mean apogee sits, then, when Lilith sits in the first or tenth house, what that adds.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -30035,7 +30090,7 @@ extension type LilithResponseLilithItem.fromJson(Map<String, Object?> json)
   /// Whether the apogee is moving backward. Always false for the mean apogee; the true apogee turns retrograde when the osculating ellipse swings the apogee direction backward.
   bool get isRetrograde => read(json, 'isRetrograde', asBool);
 
-  /// Plain language meaning of this Lilith variant in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+  /// Plain language reading for chart reports and AI agents, localized to the requested language. The mean entry reads Black Moon Lilith by its sign and house: how your independence and refusal to be tamed find a voice, and the area of life where they surface. The true entry reads what the true apogee adds: the same placement confirmed, another house, or another sign beside the mean one. Dealt by the birth, so one chart always reads the same text.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// Short explanation of how this variant is defined and how it differs from the other, localized to the requested language.
