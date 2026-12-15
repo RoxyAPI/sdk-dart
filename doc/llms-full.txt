@@ -1,6 +1,6 @@
 # roxyapi: Complete Method Reference
 
-> Dart and Flutter SDK for RoxyAPI. Multi-domain spiritual and metaphysical intelligence API. Fully typed. Install: `dart pub add roxyapi`
+> Astrology API SDK for Dart and Flutter: 18+ insight domains on one key, planet positions verified against NASA JPL Horizons. Fully typed. Install: `dart pub add roxyapi`
 
 Every method returns its typed response and throws `RoxyException` on an error response. Parameters are named: path, body and query values in one list, then `lang`.
 
@@ -11,7 +11,7 @@ final roxy = Roxy(Platform.environment['ROXY_API_KEY'] ?? '');
 ```
 
 <!-- BEGIN:LANGS -->
-**Multi-language responses.** Interpretations and editorial text are available in 10 languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Pass a `Lang` value as `lang` on a supported method. Supported: `astrology`, `vedicAstrology`, `forecast`, `humanDesign`, `chineseAstrology`, `fengShui`, `mesoamericanAstrology`, `vastu`, `numerology`, `kabbalah`, `tarot`, `biorhythm`, `ayurveda`, `iching`, `crystals`, `angelNumbers`, `reports`, `languages`. English-only: `dreams`, `location`, `usage`. A field without a translation in the requested language returns English.
+**Multi-language responses.** Interpretations and editorial text are available in 10+ languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Pass a `Lang` value as `lang` on a supported method. Supported: `astrology`, `vedicAstrology`, `forecast`, `humanDesign`, `chineseAstrology`, `fengShui`, `mesoamericanAstrology`, `vastu`, `numerology`, `kabbalah`, `tarot`, `biorhythm`, `ayurveda`, `iching`, `crystals`, `angelNumbers`, `reports`, `languages`. English-only: `dreams`, `location`, `usage`. A field without a translation in the requested language returns English.
 <!-- END:LANGS -->
 
 <!-- BEGIN:METHODS -->

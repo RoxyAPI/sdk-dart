@@ -70,7 +70,7 @@ String langsNote(Api api) {
   final names = [for (final d in api.domains) d.namespace];
   String list(Iterable<String> ns) => ns.map((n) => '`$n`').join(', ');
   return '**Multi-language responses.** Interpretations and editorial text are available in '
-      '${lang.values.length} languages: $codes. Pass a `Lang` value as `lang` on a supported method. '
+      '${lang.values.length}+ languages: $codes. Pass a `Lang` value as `lang` on a supported method. '
       'Supported: ${list(names.where(supported.contains))}. '
       'English-only: ${list(names.where((n) => !supported.contains(n)))}. A field without a '
       'translation in the requested language returns English.';

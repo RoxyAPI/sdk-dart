@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "RoxyAPI Dart SDK"
-abstract: "Official Dart and Flutter SDK for RoxyAPI. 18+ spiritual intelligence domains behind one API key. MCP ready, fully typed."
+abstract: "Astrology API SDK for Dart and Flutter: 261+ endpoints across 18+ insight domains on one key, verified against NASA JPL Horizons. Fully typed."
 authors:
   - name: "RoxyAPI"
 url: "https://github.com/RoxyAPI/sdk-dart"

@@ -1,6 +1,6 @@
 # roxyapi - Agent Guide
 
-Dart and Flutter SDK for RoxyAPI. 18+ domains (Western astrology, Vedic astrology, forecast, human design, Chinese astrology, feng shui, Mesoamerican astrology, Vastu, numerology, Kabbalah, tarot, biorhythm, Ayurveda, I Ching, crystals, dreams, angel numbers, location) plus utility namespaces (usage, reports, languages). One API key, fully typed, one runtime dependency (`package:http`).
+Dart and Flutter SDK for RoxyAPI. 18+ domains (Western astrology, Vedic astrology, forecast, human design, Chinese astrology, feng shui, Mesoamerican astrology, Vastu, numerology, Kabbalah, tarot, biorhythm, Ayurveda, I Ching, crystals, dreams, angel numbers, location) plus utility namespaces (usage, reports, languages). One API key, fully typed, one runtime dependency (`package:http`). Planet positions verified against NASA JPL Horizons. A free daily allowance, no account needed; plans from $39 a month for every domain.
 
 > Before writing any code with this SDK, read `doc/llms-full.txt` in this package for the complete method reference with examples.
 
@@ -113,7 +113,7 @@ Pass the same `birth` fields to `astrology.generateNatalChart`, `vedicAstrology.
 
 ### Multi-language via `lang`
 
-Ten languages: `Lang.en`, `tr`, `de`, `es`, `fr`, `hi`, `pt`, `ru`, `zhHans`, `zhHant`. Defaults to English. Supported: `astrology`, `vedicAstrology`, `forecast`, `humanDesign`, `chineseAstrology`, `fengShui`, `mesoamericanAstrology`, `vastu`, `numerology`, `kabbalah`, `tarot`, `biorhythm`, `ayurveda`, `iching`, `crystals`, `angelNumbers`, `languages`. English only: `dreams`, `location`, `usage`. A field with no translation returns English. Canonical fields stay English for comparisons; a `...Localized` sibling carries the translated text for display. Display text such as tarot position names (`Pasado` in Spanish) is translated in place: never switch on it.
+10+ languages: `Lang.en`, `tr`, `de`, `es`, `fr`, `hi`, `pt`, `ru`, `zhHans`, `zhHant`. Defaults to English. Supported: `astrology`, `vedicAstrology`, `forecast`, `humanDesign`, `chineseAstrology`, `fengShui`, `mesoamericanAstrology`, `vastu`, `numerology`, `kabbalah`, `tarot`, `biorhythm`, `ayurveda`, `iching`, `crystals`, `angelNumbers`, `languages`. English only: `dreams`, `location`, `usage`. A field with no translation returns English. Canonical fields stay English for comparisons; a `...Localized` sibling carries the translated text for display. Display text such as tarot position names (`Pasado` in Spanish) is translated in place: never switch on it.
 
 ## Common tasks
 
