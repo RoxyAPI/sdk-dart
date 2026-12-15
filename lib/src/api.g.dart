@@ -2834,8 +2834,8 @@ final class VedicAstrologyApi {
   /// - `time`: Reading moment on that date, HH:MM:SS local. The ruling planets and the running sookshma lord are read at this instant. Defaults to 12:00:00; pass a market open or any hour for an intraday read.
   /// - `ayanamsa`: Ayanamsa system for sidereal conversion. "kp-newcomb" uses the KP-Newcomb dynamic formula, the most common choice for KP astrology. "kp-old" uses the Krishnamurti original table from KP Reader-1 with constant precession rate. "lahiri" uses Lahiri/Chitrapaksha ayanamsa, matching most traditional Vedic software. "raman" uses the B.V. Raman ayanamsa from Hindu Predictive Astrology, a recognised traditional school that sits about 1.45 degrees below Lahiri. Defaults to "kp-newcomb".
   /// - `nodeType`: Lunar node convention. "mean" is the smoothed average node, which always moves retrograde; "true" is the osculating node, which tracks the real perturbed node, oscillates up to about 1.5 degrees either side of the mean on a 173-day cycle, and can briefly turn direct. Neither is more correct and they almost always fall in the same sign. Applies to the Rahu and Ketu positions. Mean is the traditional Vedic default and what printed panchangs use; the choice can move a KP sub-lord in narrow boundary cases, where a span can be as small as 0.5 degrees. Defaults to "mean".
-  /// - `gainHouses`: Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Override it to run your own school: the two lists may not share a house.
-  /// - `lossHouses`: Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6 and 8 and 12. Override it to run your own school: the two lists may not share a house.
+  /// - `gainHouses`: Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Pass gainHouses \[2,6,11\] and lossHouses \[5,8,12\] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.
+  /// - `lossHouses`: Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6, 8, and 12. Pass gainHouses \[2,6,11\] and lossHouses \[5,8,12\] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.
   /// - `weights`: Layer weights in percent, all four required, summing to 100. Defaults to the convention, cusps 30, dasha 40, rulingPlanets 15, moonWindows 15. Seventy percent of the default sits on the cusps and the outer dasha levels, which hold for months, so a chart reads inside a narrow band all month and the bands separate charts more than days. Move weight onto rulingPlanets and moonWindows for a reading that turns with the day.
   ///
   /// `POST /vedic-astrology/kp/daily-finance`
@@ -4311,7 +4311,7 @@ final class ChineseAstrologyApi {
 
   /// Calculate BaZi compatibility - Four Pillars matchmaking API
   ///
-  /// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+  /// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
   ///
   /// - `personA`: Birth moment of the first person. Each subject carries its own school switches, so two charts built under different conventions can still be compared.
   /// - `personB`: Birth moment of the second person.
@@ -5089,7 +5089,7 @@ final class MesoamericanAstrologyApi {
 
   /// Mayan nawal compatibility - Tzolkin pair analysis API
   ///
-  /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+  /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
   ///
   /// - `personA`: The first person, by birth date. Only a date is needed: the Tzolkin is a day count, so no time, timezone or place changes the answer.
   /// - `personB`: The second person, by birth date. The comparison is symmetric except for the cross tie, which is checked in both directions.
@@ -6540,7 +6540,7 @@ final class KabbalahApi {
 
   /// Compare two names - gematria name compatibility API with every component published
   ///
-  /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+  /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
   ///
   /// - `firstName`: First name in Latin script. Send firstNameHebrew instead to control the spelling.
   /// - `firstNameHebrew`: First name already in Hebrew, which skips the transliteration step.

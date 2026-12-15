@@ -2488,7 +2488,7 @@ extension type CalculateAnnualForecastResponse.fromJson(
     model(CalculateAnnualForecastResponseBranchTenGod.fromJson),
   );
 
-  /// How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
+  /// How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still form a half combination with it, listed in interactions. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
   String get yearBranchRelation => read(json, 'yearBranchRelation', asString);
 
   /// True when the year returns the birth animal, which is exactly the case where yearBranchRelation is same. Surfaced as its own boolean because it is the one relation most consumers render on its own.
@@ -2665,7 +2665,7 @@ extension type CalculateAnnualForecastResponseInteractionsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+  /// Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
   String get type => read(json, 'type', asString);
 
   /// Identifier of the pairing itself, the member ids joined by hyphens in canonical order.
@@ -2686,7 +2686,7 @@ extension type CalculateAnnualForecastResponseInteractionsItem.fromJson(
   /// The stem or branch ids taking part, in the same order as positions.
   List<String> get members => read(json, 'members', listOf(asString));
 
-  /// Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+  /// Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
   String? get transformsTo => readOrNull(json, 'transformsTo', asString);
 
   /// Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -3314,7 +3314,7 @@ extension type CalculateBaziCompatibilityResponse.fromJson(
   /// How the two Day Masters stand to each other by the five-phase cycle, read from person A. peer means the same element, output means A generates B, wealth means A controls B, influence means B controls A, resource means B generates A. Always English, whatever the lang parameter says.
   String get dayMasterRelation => read(json, 'dayMasterRelation', asString);
 
-  /// Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here.
+  /// Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here. A half combination, two branches of one trine, is a pair and is reported.
   List<CalculateBaziCompatibilityResponseInteractionsItem> get interactions =>
       read(
         json,
@@ -3324,7 +3324,7 @@ extension type CalculateBaziCompatibilityResponse.fromJson(
         ),
       );
 
-  /// Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
+  /// Compatibility score from 0 to 100, integer, a RoxyAPI tally over the interactions listed above. It starts at a neutral 50 and each interaction adds (harmonious) or subtracts (challenging) 2 points, times 2 for a stem combination, six combination or clash and 1 for a half combination, stem clash, harm or punishment, times 3 when it joins the two day pillars (the Day Masters and the spouse palaces), 2 when it touches one day pillar and 1 otherwise. Recompute it from the interactions array for a different weighting.
   num get score => read(json, 'score', asNum);
 
   /// How many of the interactions bind the two charts together.
@@ -3341,7 +3341,7 @@ extension type CalculateBaziCompatibilityResponseInteractionsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+  /// Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
   String get type => read(json, 'type', asString);
 
   /// Identifier of the pairing itself, the member ids joined by hyphens in canonical order.
@@ -3362,7 +3362,7 @@ extension type CalculateBaziCompatibilityResponseInteractionsItem.fromJson(
   /// The stem or branch ids taking part, in the same order as positions.
   List<String> get members => read(json, 'members', listOf(asString));
 
-  /// Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+  /// Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
   String? get transformsTo => readOrNull(json, 'transformsTo', asString);
 
   /// Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -4816,10 +4816,10 @@ extension type CalculateCompatibilityResponse.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Overall compatibility score (0-100). Weighted average across romantic, emotional, intellectual, physical, and spiritual categories.
+  /// Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual category scores. The same value as compatibilityScore on synastry for the same pair.
   num get overallScore => read(json, 'overallScore', asNum);
 
-  /// Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.
+  /// Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.
   CalculateCompatibilityResponseCategories get categories => read(
     json,
     'categories',
@@ -4911,7 +4911,7 @@ extension type CalculateCompatibilityResponseAspectBreakdown.fromJson(
   num get neutral => read(json, 'neutral', asNum);
 }
 
-/// Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.
+/// Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.
 extension type CalculateCompatibilityResponseCategories.fromJson(
   Map<String, Object?> json
 )
@@ -4937,14 +4937,14 @@ extension type CalculateCompatibilityResponseElementBalance.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Element distribution across person 1 natal planets.
+  /// Element distribution of person 1, the same counts as elementDistribution on natal-chart.
   CalculateCompatibilityResponseElementBalancePerson1 get person1 => read(
     json,
     'person1',
     model(CalculateCompatibilityResponseElementBalancePerson1.fromJson),
   );
 
-  /// Element distribution across person 2 natal planets.
+  /// Element distribution of person 2, the same counts as elementDistribution on natal-chart.
   CalculateCompatibilityResponseElementBalancePerson2 get person2 => read(
     json,
     'person2',
@@ -4958,39 +4958,39 @@ extension type CalculateCompatibilityResponseElementBalance.fromJson(
   String get description => read(json, 'description', asString);
 }
 
-/// Element distribution across person 1 natal planets.
+/// Element distribution of person 1, the same counts as elementDistribution on natal-chart.
 extension type CalculateCompatibilityResponseElementBalancePerson1.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Count of planets in fire signs (Aries, Leo, Sagittarius).
+  /// Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
   num get fire => read(json, 'fire', asNum);
 
-  /// Count of planets in earth signs (Taurus, Virgo, Capricorn).
+  /// Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
   num get earth => read(json, 'earth', asNum);
 
-  /// Count of planets in air signs (Gemini, Libra, Aquarius).
+  /// Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
   num get air => read(json, 'air', asNum);
 
-  /// Count of planets in water signs (Cancer, Scorpio, Pisces).
+  /// Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
   num get water => read(json, 'water', asNum);
 }
 
-/// Element distribution across person 2 natal planets.
+/// Element distribution of person 2, the same counts as elementDistribution on natal-chart.
 extension type CalculateCompatibilityResponseElementBalancePerson2.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Count of planets in fire signs (Aries, Leo, Sagittarius).
+  /// Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
   num get fire => read(json, 'fire', asNum);
 
-  /// Count of planets in earth signs (Taurus, Virgo, Capricorn).
+  /// Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
   num get earth => read(json, 'earth', asNum);
 
-  /// Count of planets in air signs (Gemini, Libra, Aquarius).
+  /// Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
   num get air => read(json, 'air', asNum);
 
-  /// Count of planets in water signs (Cancer, Scorpio, Pisces).
+  /// Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
   num get water => read(json, 'water', asNum);
 }
 
@@ -7132,7 +7132,7 @@ extension type CalculateMayanCompatibilityResponse.fromJson(
   /// How far apart the two days sit in the 260 day round, taken the short way round, so the value never exceeds 130. Two people on the same nawal are 0 apart.
   num get daysApart => read(json, 'daysApart', asNum);
 
-  /// The five structural ties, in a fixed order, each either holding or not. Every one of them is a property of the count itself or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
+  /// The five structural ties and the one contrast, in a fixed order, each either holding or not. Every one of them is a property of the count itself, of the four world quarters or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
   List<CalculateMayanCompatibilityResponseComponentsItem> get components =>
       read(
         json,
@@ -7142,16 +7142,16 @@ extension type CalculateMayanCompatibilityResponse.fromJson(
         ),
       );
 
-  /// A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
+  /// A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a neutral 50 plus the weight of every component that holds, capped at 100: a pair with no tie reads 50, and only facing quarters take it below. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
   num get score => read(json, 'score', asNum);
 
-  /// Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
+  /// Coarse band the composite score falls in: excellent (80 and up, the structure of a shared nawal), strong (60 and up, at least one tie net of any contrast), workable (50 and up, the neutral pair) or reserved (below 50, facing quarters with no tie). Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
   String get verdict => read(json, 'verdict', asString);
 
   /// One composed sentence naming both nawals and the distance between them, for a headline above the component list. When no tie holds at all it says so, because that is the common case and a blank component list is not self explanatory.
   String get summary => read(json, 'summary', asString);
 
-  /// The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.
+  /// The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.
   CalculateMayanCompatibilityResponseConventions get conventions => read(
     json,
     'conventions',
@@ -7163,20 +7163,20 @@ extension type CalculateMayanCompatibilityResponseComponentsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Which tie this row reports: same-sign, same-trecena, same-number, cross-partner or shared-direction. Always English so it stays safe to switch on.
+  /// Which component this row reports: the ties same-sign, same-trecena, same-number, cross-partner and shared-direction, or the contrast facing-direction (the two signs in opposite world quarters). Always English so it stays safe to switch on.
   String get id => read(json, 'id', asString);
 
-  /// Whether this tie holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
+  /// Whether this component holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
   bool get holds => read(json, 'holds', asBool);
 
-  /// Points this tie contributes to the score when it holds, and nothing when it does not. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
+  /// Points this component adds to the score when it holds, and nothing when it does not; negative for the facing-direction contrast. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
   num get weight => read(json, 'weight', asNum);
 
-  /// One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
+  /// One line on what this component means. Present ONLY when it holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
   String? get reading => readOrNull(json, 'reading', asString);
 }
 
-/// The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.
+/// The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.
 extension type CalculateMayanCompatibilityResponseConventions.fromJson(
   Map<String, Object?> json
 )
@@ -7326,10 +7326,10 @@ extension type CalculateNameCompatibilityResponse.fromJson(
         ),
       );
 
-  /// The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is derivable from them.
+  /// The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is 50 plus their points. Two names with nothing in common read 50, the ordinary case.
   num get score => read(json, 'score', asNum);
 
-  /// Which band the composite falls in: high, moderate or low. Derived from the score, always English.
+  /// Which band the composite falls in: high (60 and up), moderate (50 and up) or low (below 50, reached only when the two sephirot face each other across the side pillars with no path between them). Derived from the score, always English.
   String get band => read(json, 'band', asString);
 
   /// Every component of the composite with its own maximum, so a caller who disagrees with the weighting can recompute rather than argue.
@@ -7354,16 +7354,16 @@ extension type CalculateNameCompatibilityResponseComponentsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Machine identifier of the component.
+  /// Machine identifier of the component: equalStandardValue, sameSephirah, pillarRelation or sharedLetters.
   String get id => read(json, 'id', asString);
 
-  /// What this component contributed.
+  /// What this component contributed. Below zero only for pillarRelation, when the two sephirot sit on the facing side pillars, Mercy and Severity, with no path between them.
   num get points => read(json, 'points', asNum);
 
-  /// The most it can contribute. The four maxima sum to 100, so the weighting is visible rather than implied.
+  /// The most it can contribute. The base of 50 plus the four maxima is 100, so the weighting is visible rather than implied.
   num get maximum => read(json, 'maximum', asNum);
 
-  /// Whether the component found anything at all.
+  /// Whether the component found a tie. False for a pillarRelation contrast, whose points are below zero.
   bool get matched => read(json, 'matched', asBool);
 }
 
@@ -8798,7 +8798,7 @@ extension type CalculateSynastryResponse.fromJson(Map<String, Object?> json)
   CalculateSynastryResponsePerson2 get person2 =>
       read(json, 'person2', model(CalculateSynastryResponsePerson2.fromJson));
 
-  /// Overall compatibility score (0-100). Calculated from the balance of harmonious vs challenging inter-chart aspects weighted by planet importance.
+  /// Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual life-area scores. The same value as overallScore on compatibility-score for the same pair.
   num get compatibilityScore => read(json, 'compatibilityScore', asNum);
 
   /// All inter-chart (synastry) aspects between person 1 and person 2 planets. Each aspect reveals a specific dynamic in the relationship.
@@ -12373,7 +12373,7 @@ extension type GenerateBaziChartResponseInteractionsItem.fromJson(
   Map<String, Object?> json
 )
     implements Object {
-  /// Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+  /// Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
   String get type => read(json, 'type', asString);
 
   /// Identifier of the pairing itself, the member ids joined by hyphens in canonical order.
@@ -12394,7 +12394,7 @@ extension type GenerateBaziChartResponseInteractionsItem.fromJson(
   /// The stem or branch ids taking part, in the same order as positions.
   List<String> get members => read(json, 'members', listOf(asString));
 
-  /// Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+  /// Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
   String? get transformsTo => readOrNull(json, 'transformsTo', asString);
 
   /// Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
