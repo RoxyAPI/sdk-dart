@@ -967,7 +967,7 @@ final class AstrologyApi {
   ///
   /// - `birthDate`: Original birth date in YYYY-MM-DD format. Used to determine the natal longitude of the selected planet.
   /// - `birthTime`: Original birth time in 24-hour HH:MM:SS format. Determines exact natal planet position for return timing.
-  /// - `planet`: Planet for the return calculation. Supports Mercury (~88 days), Venus (~225 days), Mars (~687 days), Jupiter (~12 years), and Saturn (~29 years). Saturn return is a major life milestone in Western astrology.
+  /// - `planet`: Planet for the return calculation. Time between returns as seen from Earth: Mercury ~1 year, Venus ~1 year, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years. Saturn return is a major life milestone in Western astrology.
   /// - `approximateDate`: Approximate date near the expected planetary return (YYYY-MM-DD). The return nearest this date is returned, so a date off by months still lands on a genuine return; during a retrograde loop the planet crosses its natal degree up to three times and the crossing nearest the date is the one returned.
   /// - `latitude`: Latitude of the return location in decimal degrees (-90 to 90). Affects house cusps and Ascendant of the return chart.
   /// - `longitude`: Longitude of the return location in decimal degrees (-180 to 180).
