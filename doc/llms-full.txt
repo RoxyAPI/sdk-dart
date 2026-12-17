@@ -202,7 +202,7 @@ final result = await roxy.vedicAstrology.generateDivisionalChart(date: '1990-07-
 
 // Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 final result = await roxy.vedicAstrology.calculateGunMilan(person1: CompatibilityRequestPerson1(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5)), person2: CompatibilityRequestPerson2(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5)), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24);
-// Returns CompatibilityResponse: frame CompatibilityResponseFrame, total num, maxScore num, percentage num, isCompatible bool, recommendation String, doshas List<String>, doshaCancellations List<CompatibilityResponseDoshaCancellationsItem>, breakdown List<CompatibilityResponseBreakdownItem>
+// Returns CompatibilityResponse: frame CompatibilityResponseFrame, total num, maxScore num, percentage num, isCompatible bool, recommendation String, interpretation String, doshas List<String>, doshaCancellations List<CompatibilityResponseDoshaCancellationsItem>, breakdown List<CompatibilityResponseBreakdownItem>
 
 // Calculate ten porutham match - Dashakoot South Indian Kundli Matching API
 final result = await roxy.vedicAstrology.calculateDashakoot(person1: DashakootRequestPerson1(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5)), person2: DashakootRequestPerson2(date: '1990-07-04', time: '10:12:00', latitude: 28.6139, longitude: 77.209, timezone: NumOrString.number(5.5)), ayanamsa: Ayanamsa.lahiri, ayanamsaValue: 24);

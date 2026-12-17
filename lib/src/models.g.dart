@@ -812,7 +812,7 @@ extension type AstrocartographyResponse.fromJson(Map<String, Object?> json)
     listOf(model(AstrocartographyResponseLinesItem.fromJson)),
   );
 
-  /// Short overview of the astrocartography map for previews and report intros.
+  /// Overview of the astrocartography map for previews and report intros: the Midheaven lines that run together (else the Sun and the Moon on their own meridians) with what each of those bodies brings, any extra bodies, and one line to try first.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -4860,10 +4860,10 @@ extension type CalculateCompatibilityResponse.fromJson(
   /// Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair.
   List<String> get challenges => read(json, 'challenges', listOf(asString));
 
-  /// Narrative overview of the relationship compatibility, highlighting the dominant themes.
+  /// Overview of the match: the score band in words, then the life areas scoring highest and lowest when they differ.
   String get summary => read(json, 'summary', asString);
 
-  /// Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts.
+  /// The reading of the match: the heaviest inter-chart contact and its counterweight, the same sentences as interpretation.summary on synastry for the same ordered pair, then what the score band asks of the couple.
   String get interpretation => read(json, 'interpretation', asString);
 
   /// Synastry aspect breakdown showing the balance of harmonious, challenging, and neutral inter-chart aspects.
@@ -4889,7 +4889,7 @@ extension type CalculateCompatibilityResponseArchetype.fromJson(
   /// Relationship archetype label. A headline-friendly label for the dynamic.
   String get label => read(json, 'label', asString);
 
-  /// Narrative description of the relationship archetype and what it means.
+  /// The archetype read for this couple: what its shape means, then the life area that comes easiest and the one that asks the most, when the scores differ.
   String get description => read(json, 'description', asString);
 }
 
@@ -4954,7 +4954,7 @@ extension type CalculateCompatibilityResponseElementBalance.fromJson(
   /// Dominant element shared by both charts, or null if dominant elements differ.
   String? get sharedElement => readOrNull(json, 'sharedElement', asString);
 
-  /// How the elemental balance between charts shapes the relationship dynamic.
+  /// How the leading element of each chart meets the other, addressed to person 1 as you and person 2 as they.
   String get description => read(json, 'description', asString);
 }
 
@@ -5246,7 +5246,7 @@ extension type CalculateCompatibilityResponseSignCompatibilityMars.fromJson(
   /// Person 2 sign for this planet.
   String get person2Sign => read(json, 'person2Sign', asString);
 
-  /// Narrative analysis of how these two signs interact through this planet.
+  /// How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
   String get description => read(json, 'description', asString);
 }
 
@@ -5261,7 +5261,7 @@ extension type CalculateCompatibilityResponseSignCompatibilityMoon.fromJson(
   /// Person 2 sign for this planet.
   String get person2Sign => read(json, 'person2Sign', asString);
 
-  /// Narrative analysis of how these two signs interact through this planet.
+  /// How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
   String get description => read(json, 'description', asString);
 }
 
@@ -5276,7 +5276,7 @@ extension type CalculateCompatibilityResponseSignCompatibilitySun.fromJson(
   /// Person 2 sign for this planet.
   String get person2Sign => read(json, 'person2Sign', asString);
 
-  /// Narrative analysis of how these two signs interact through this planet.
+  /// How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
   String get description => read(json, 'description', asString);
 }
 
@@ -5291,7 +5291,7 @@ extension type CalculateCompatibilityResponseSignCompatibilityVenus.fromJson(
   /// Person 2 sign for this planet.
   String get person2Sign => read(json, 'person2Sign', asString);
 
-  /// Narrative analysis of how these two signs interact through this planet.
+  /// How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
   String get description => read(json, 'description', asString);
 }
 
@@ -10878,8 +10878,11 @@ extension type CompatibilityResponse.fromJson(Map<String, Object?> json)
   /// True when percentage >= 50% (18/36 minimum). Based on the traditional Ashtakoot Gun Milan threshold used by Vedic astrologers for kundli matching.
   bool get isCompatible => read(json, 'isCompatible', asBool);
 
-  /// Human-readable marriage recommendation based on overall score and dosha analysis. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).
+  /// Short marriage verdict based on overall score and dosha analysis, sized for a badge. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).
   String get recommendation => read(json, 'recommendation', asString);
+
+  /// Whole-match Gun Milan reading in one paragraph, addressed to the couple: the score band, the kootas at full marks and what the heaviest of them carries, each Nadi or Bhakoot dosha with the classical rule that cancels it, the koota furthest from full, and a closing note that follows the verdict. Deterministic: the same two births always read the same text.
+  String get interpretation => read(json, 'interpretation', asString);
 
   /// List of active (uncancelled) doshas in the matching. Doshas that meet classical cancellation conditions from Muhurta Martanda or BPHS are excluded from this array and appear in doshaCancellations instead. Common doshas: Nadi Dosha (same Nadi type, 0/8 points), Bhakoot Dosha (inauspicious Moon sign distance, 0/7 points). Empty array when no doshas are present or all detected doshas are cancelled.
   List<String> get doshas => read(json, 'doshas', listOf(asString));
@@ -10892,7 +10895,7 @@ extension type CompatibilityResponse.fromJson(Map<String, Object?> json)
         listOf(model(CompatibilityResponseDoshaCancellationsItem.fromJson)),
       );
 
-  /// Detailed breakdown of compatibility scores across all 8 Ashtakoot kootas. Each category evaluates a different aspect of marital compatibility: temperament, physical, mental, financial, and health.
+  /// Breakdown of all 8 Ashtakoot kootas in sheet order, each scored and read for the couple. Each koota weighs a different side of the match: shared purpose, mutual influence, daily rhythm, instinct, outlook, temperament, the shared home, and the nadi channel.
   List<CompatibilityResponseBreakdownItem> get breakdown => read(
     json,
     'breakdown',
@@ -10919,7 +10922,7 @@ extension type CompatibilityResponseBreakdownItem.fromJson(
   /// Classification of person 2 for this koota.
   String get person2 => read(json, 'person2', asString);
 
-  /// Human-readable explanation of what this koota category evaluates.
+  /// Reading of this koota for the couple: both classes (person1 and person2) named, how the tradition relates them, and what the points they earn mean in daily life. Directional kootas count from the first or second birth star.
   String get description => read(json, 'description', asString);
 }
 
@@ -32220,7 +32223,7 @@ extension type LocalSpaceResponse.fromJson(Map<String, Object?> json)
     listOf(model(LocalSpaceResponseBodiesItem.fromJson)),
   );
 
-  /// One-line overview of the local space map.
+  /// Overview of the local space map: the busiest bearing with every body on it, the body nearest the horizon at birth, and one bearing to try.
   String get summary => read(json, 'summary', asString);
 }
 
@@ -32272,7 +32275,7 @@ extension type LocalSpaceResponseBodiesItem.fromJson(Map<String, Object?> json)
   LocalSpaceResponseBodiesItemLine get line =>
       read(json, 'line', model(LocalSpaceResponseBodiesItemLine.fromJson));
 
-  /// Plain-language reading of what travelling or facing along this body line tends to emphasize. Localized when a translation exists.
+  /// Plain-language reading of this body line: what the body carries along its compass point and one thing to try that way, with its height at birth when notable. Localized when a translation exists.
   String get interpretation => read(json, 'interpretation', asString);
 }
 
