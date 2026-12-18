@@ -32577,7 +32577,7 @@ extension type ManglikResponse.fromJson(Map<String, Object?> json)
   /// The Manglik reading, present or absent: Mars, its house and grade named once, then what tradition reads in that house, written for this birth
   String get description => read(json, 'description', asString);
 
-  /// Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
+  /// Traditional mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
   List<String>? get exceptions =>
       readOrNull(json, 'exceptions', listOf(asString));
 
