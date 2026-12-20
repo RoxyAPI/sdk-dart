@@ -29941,7 +29941,7 @@ extension type KalsarpaResponse.fromJson(Map<String, Object?> json)
   KalsarpaResponseFrame get frame =>
       read(json, 'frame', model(KalsarpaResponseFrame.fromJson));
 
-  /// Whether Kalsarpa dosha (Kalsarpa yoga) is present, all planets hemmed between Rahu-Ketu axis
+  /// Whether Kalsarpa dosha (Kalsarpa yoga) is present: all seven planets on one side of the Rahu-Ketu axis, either arc
   bool get present => read(json, 'present', asBool);
 
   /// Kalsarpa dosha intensity; every present Kalsarpa reads Moderate
@@ -34114,13 +34114,13 @@ extension type SadhesatiResponse.fromJson(Map<String, Object?> json)
   SadhesatiResponseFrame get frame =>
       read(json, 'frame', model(SadhesatiResponseFrame.fromJson));
 
-  /// Whether Sade Sati is currently active, Saturn transiting 12th, 1st, or 2nd house from natal Moon
+  /// Whether Sade Sati is currently active, Saturn transiting the 12th, 1st, or 2nd sign from the natal Moon
   bool get present => read(json, 'present', asBool);
 
   /// Sadhesati intensity: Moderate for Rising/Setting phases, Severe for Peak phase (Saturn over natal Moon)
   String? get severity => readOrNull(json, 'severity', asString);
 
-  /// Current Sadhesati phase: Rising (12th house), Peak (1st house), or Setting (2nd house)
+  /// Current Sadhesati phase as a localized label, also its key under effects.phases. Phases count signs from the natal Moon: Rising (12th sign), Peak (Moon sign), or Setting (2nd sign)
   String? get type => readOrNull(json, 'type', asString);
 
   /// The Sade Sati reading: the phase and natal Moon sign named once, then the phase and the Moon sign read for this birth; when absent, the sign Saturn holds counted from the Moon
